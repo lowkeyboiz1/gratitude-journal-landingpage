@@ -1,0 +1,903 @@
+.gm-night {
+  --bg: #0c142d;
+  --gold: #ffda94;
+  --milk: #fff9ec;
+  --soft: #d5d9e9;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --head: 88px;
+  --art: 100dvh;
+  --pad: clamp(32px, 6.8vw, 130px);
+  color-scheme: dark;
+  width: 100%;
+  height: 100dvh;
+  overflow: auto;
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--milk);
+  font:
+    16px/1.55 LandingGeist,
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-width: thin;
+  scrollbar-color: #9995aa55 var(--bg);
+  & *,
+  & *::before,
+  & *::after {
+    box-sizing: border-box;
+  }
+  & a,
+  & button,
+  & summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    font: inherit;
+    font-weight: 550;
+    color: inherit;
+    border: 0;
+    background: none;
+    text-decoration: none;
+    padding: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color 0.24s,
+      background 0.24s,
+      box-shadow 0.24s,
+      opacity 0.24s;
+  }
+  & :is(a, button, summary):active {
+    opacity: 0.7;
+  }
+  & :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+  }
+  & :is(h1, h2, p, blockquote) {
+    margin: 0;
+  }
+  & svg {
+    width: 1.22em;
+    height: 1.22em;
+    flex: none;
+    stroke-width: 1.7;
+  }
+  & .na-wide {
+    width: min(calc(100% - var(--pad) * 2), 1320px);
+    margin: auto;
+  }
+  & .na-journey {
+    isolation: isolate;
+    position: relative;
+    overflow: clip;
+  }
+  & .na-head {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    height: var(--head);
+    margin-bottom: calc(-1 * var(--head));
+    background: linear-gradient(#080f2480, transparent);
+    pointer-events: none;
+  }
+  & .na-head .na-wide,
+  & footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    height: 100%;
+  }
+  & .na-head .na-wide > * {
+    pointer-events: auto;
+  }
+  & .na-brand {
+    font-weight: 750;
+    font-size: clamp(21px, 1.75vw, 27px);
+    letter-spacing: -0.055em;
+    gap: 7px;
+    white-space: nowrap;
+  }
+  & .na-brand img {
+    width: 1.47em;
+    height: auto;
+    filter: drop-shadow(0 0 12px #ffbf4159);
+  }
+  & nav {
+    display: flex;
+    gap: clamp(20px, 2.9vw, 50px);
+  }
+  & nav a,
+  & .na-launch,
+  & .na-link {
+    font-size: clamp(14px, 1.02vw, 16px);
+    white-space: nowrap;
+  }
+  & nav a {
+    color: #e1e4f2;
+    position: relative;
+    padding: 10px 0;
+    font-weight: 490;
+  }
+  & nav a:hover,
+  & nav a[aria-current='step'],
+  & .na-link:hover {
+    color: var(--gold);
+  }
+  & nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    border-radius: 4px;
+    translate: -50%;
+    background: currentColor;
+    transition: width 0.42s var(--ease);
+  }
+  & nav a[aria-current='step']::after,
+  & nav a:hover::after {
+    width: 24px;
+  }
+  & .na-launch {
+    border: 1px solid #fff5d857;
+    background: #ffffff0c;
+    backdrop-filter: blur(9px);
+    border-radius: 40px;
+    padding: 11px 20px;
+  }
+  & .na-launch:hover,
+  & .na-tools button:hover,
+  & blockquote button:hover {
+    background: #fff2;
+  }
+  & .na-menu {
+    display: none;
+  }
+  & .na-stage {
+    position: sticky;
+    top: 0;
+    height: var(--art);
+    width: 100%;
+    pointer-events: none;
+  }
+  & .na-sky {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 72% 47%, #475398, #161d43 45%, #0c142d);
+  }
+  & .na-sky canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+    pointer-events: auto;
+  }
+  & .na-sky canvas:active {
+    cursor: grabbing;
+  }
+  & .na-cover {
+    position: absolute;
+    inset: 12% 5% 9% 52%;
+    display: grid;
+    place-items: center;
+  }
+  & .na-cover img {
+    width: min(95%, 390px);
+    height: auto;
+    filter: drop-shadow(0 0 58px #ffc46570);
+  }
+  &[data-sky='live'] .na-cover {
+    display: none;
+  }
+  &:not([data-sky='live']) .na-tools {
+    visibility: hidden;
+  }
+  &[data-sky='static'] main section:nth-child(even) .na-text {
+    margin-left: 0;
+  }
+  & main {
+    margin-top: calc(-1 * var(--art));
+    position: relative;
+    pointer-events: none;
+  }
+  & main section {
+    display: flex;
+    min-height: 100svh;
+    padding: calc(var(--head) + 25px) 0 95px;
+  }
+  & .na-text {
+    width: min(48%, 620px);
+    pointer-events: auto;
+  }
+  & main section:nth-child(even) .na-text {
+    margin-left: auto;
+    width: min(45%, 525px);
+  }
+  & h1,
+  & h2 {
+    font-weight: 570;
+    letter-spacing: -0.068em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  & h1 {
+    font-size: clamp(50px, 6.02vw, 94px);
+  }
+  & h2 {
+    font-size: clamp(43px, 4.6vw, 72px);
+  }
+  & em,
+  & blockquote {
+    font:
+      italic 450 1em/1.2 LandingLora,
+      Georgia,
+      serif;
+    letter-spacing: -0.06em;
+    color: var(--gold);
+  }
+  & h1 em {
+    font-size: 1.085em;
+  }
+  & .na-caption {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--gold);
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.16em;
+    font-weight: 610;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  & .na-caption span {
+    height: 1px;
+    width: 36px;
+    position: relative;
+    background: linear-gradient(90deg, #ffda941a, #ffda94);
+  }
+  & .na-caption span::after {
+    position: absolute;
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    right: 0;
+    top: -2.5px;
+    rotate: 45deg;
+  }
+  & p {
+    font-size: clamp(16px, 1.29vw, 20px);
+    line-height: 1.72;
+    max-width: 450px;
+    font-weight: 410;
+    color: var(--soft);
+    margin-top: 23px;
+    text-wrap: pretty;
+  }
+  & .na-actions {
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.1vw, 36px);
+    flex-wrap: wrap;
+  }
+  & .na-link {
+    font-weight: 540;
+    min-height: 42px;
+  }
+  & .na-link svg {
+    color: var(--gold);
+    transition: translate 0.3s var(--ease);
+  }
+  & .na-link:hover svg {
+    translate: 0 3px;
+  }
+  & .na-primary {
+    font-size: 16px;
+    min-height: 56px;
+    border-radius: 60px;
+    padding: 14px 26px;
+    font-weight: 660;
+    color: #341f11;
+    background: linear-gradient(110deg, #fff0bf, #ffcf7d);
+    box-shadow:
+      0 7px 32px -6px #ffb52e4d,
+      inset 0 1px 1px #fff8db;
+  }
+  & .na-primary:hover {
+    box-shadow:
+      0 7px 44px -6px #ffc34a91,
+      inset 0 1px 1px #fffee7;
+  }
+  & .na-primary svg {
+    stroke-width: 2;
+  }
+  & .na-write {
+    padding: 21px 24px 12px;
+    margin: 28px 0 10px;
+    border: 1px solid #fffbec52;
+    border-radius: 22px;
+    background: linear-gradient(115deg, #ffffff12, #ffffff06);
+    backdrop-filter: blur(15px);
+  }
+  & .na-write:focus-within {
+    border-color: #ffda94bd;
+    box-shadow: 0 0 30px #ffca520e;
+  }
+  & .na-write label {
+    font-size: 17px;
+    font-weight: 520;
+  }
+  & .na-write textarea {
+    width: 100%;
+    resize: none;
+    display: block;
+    outline: 0;
+    border: none;
+    border-radius: 0;
+    margin: 14px 0;
+    line-height: 1.56;
+    font:
+      italic 21px/1.56 LandingLora,
+      serif;
+    color: #fff8e8;
+    background: none;
+    padding: 0;
+  }
+  & .na-write textarea::placeholder {
+    color: #e2e5f7ac;
+    opacity: 1;
+  }
+  & .na-write div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #fff2;
+    padding-top: 6px;
+    font-size: 13px;
+    color: var(--soft);
+  }
+  & .na-write button {
+    color: var(--gold);
+    height: 38px;
+  }
+  & .na-text > small {
+    font-size: 13px;
+    display: block;
+    color: var(--soft);
+    margin-bottom: 24px;
+  }
+  & blockquote {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: clamp(18px, 1.6vw, 25px);
+    letter-spacing: -0.02em;
+    line-height: 1.48;
+    color: #fff3d3;
+    margin-top: 25px;
+  }
+  & blockquote span {
+    overflow-wrap: anywhere;
+  }
+  & blockquote button,
+  & .na-tools button {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    font-size: 15px;
+    border-radius: 50%;
+    border: 1px solid #fff4;
+    backdrop-filter: blur(10px);
+  }
+  & .na-options {
+    margin: 26px 0 14px;
+  }
+  & .na-options button {
+    text-align: left;
+    display: flex;
+    width: 100%;
+    justify-content: flex-start;
+    color: #e4e6f3;
+    font-size: clamp(16px, 1.3vw, 20px);
+    padding: 16px 0;
+    gap: 16px;
+    border-top: 1px solid #fff3;
+  }
+  & .na-options button:last-child {
+    border-bottom: 1px solid #fff3;
+  }
+  & .na-options button:is([aria-pressed='true'], :hover) {
+    color: var(--gold);
+  }
+  & .na-options button span {
+    flex: 1;
+  }
+  & .na-options b {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  & .na-options small {
+    display: block;
+    margin-top: 4px;
+    color: var(--soft);
+    font-size: 15px;
+    font-weight: 420;
+    animation: na-in 0.42s var(--ease);
+  }
+  & .na-options button svg:last-child {
+    width: 18px;
+  }
+  & .na-tools {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 26px;
+    pointer-events: none;
+  }
+  & .na-tools .na-wide,
+  & .na-track,
+  & .na-hint {
+    display: flex;
+    align-items: center;
+  }
+  & .na-tools .na-wide {
+    gap: 18px;
+    color: #f0f2ffda;
+  }
+  & .na-tools button,
+  & .na-track {
+    pointer-events: auto;
+  }
+  & .na-tools button svg {
+    width: 14px;
+    fill: currentColor;
+  }
+  & .na-hint {
+    gap: 8px;
+    font-size: 13px;
+  }
+  & .na-track {
+    margin-right: auto;
+    gap: 3px;
+  }
+  & .na-track a {
+    height: 42px;
+    gap: 0;
+    font:
+      500 13px/1 LandingGeist,
+      sans-serif;
+    color: var(--gold);
+  }
+  & .na-track i {
+    width: 30px;
+    margin: 0 4px;
+    height: 2px;
+    background: #ffffff49;
+    transition:
+      width 0.56s var(--ease),
+      background 0.3s;
+  }
+  & .na-track span {
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      width 0.42s var(--ease),
+      opacity 0.32s;
+  }
+  & .na-track a[aria-current='step'] span {
+    width: 25px;
+    opacity: 1;
+  }
+  & .na-track a[aria-current='step'] i {
+    width: 54px;
+    background: var(--gold);
+  }
+  & .na-track a:hover i {
+    background: var(--gold);
+  }
+  & .na-faq {
+    padding: 120px 0;
+    display: grid;
+    grid-template-columns: 1fr 1.46fr;
+    gap: 8%;
+  }
+  & details {
+    border-bottom: 1px solid #fff3;
+  }
+  & summary {
+    display: flex;
+    justify-content: space-between;
+    padding: 24px 0;
+    font-size: 18px;
+  }
+  & summary::-webkit-details-marker {
+    display: none;
+  }
+  & summary svg {
+    color: var(--gold);
+    transition: rotate 0.3s var(--ease);
+  }
+  & details[open] svg {
+    rotate: 180deg;
+  }
+  & details p {
+    font-size: 16px;
+    margin: 0 0 24px;
+    max-width: 560px;
+  }
+  & footer.na-wide {
+    border-top: 1px solid #fff2;
+    height: auto;
+    padding: 36px 0 48px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  & footer .na-brand {
+    margin-right: auto;
+  }
+  & footer a:hover {
+    color: var(--gold);
+  }
+  &:has(dialog[open]) {
+    overflow: hidden;
+  }
+  & dialog {
+    border: none;
+    padding: 0;
+    background: none;
+    margin: auto;
+    overflow: visible;
+  }
+  & dialog::backdrop {
+    background: #030820cc;
+    backdrop-filter: blur(8px);
+  }
+  & dialog img {
+    max-height: 82dvh;
+    max-width: 84vw;
+    width: auto;
+    height: auto;
+    display: block;
+    border-radius: 26px;
+  }
+  & dialog button {
+    position: absolute;
+    right: -14px;
+    top: -14px;
+    background: var(--milk);
+    color: var(--bg);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+}
+@keyframes na-in {
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1080px) {
+  .gm-night {
+    --pad: 5vw;
+    & .na-actions {
+      gap: 14px;
+    }
+    & .na-primary {
+      padding: 12px 17px;
+      font-size: 14px;
+      min-height: 48px;
+    }
+    & nav {
+      gap: 17px;
+    }
+    & .na-launch {
+      padding: 10px 14px;
+    }
+    & .na-caption {
+      font-size: 11px;
+      letter-spacing: 0.112em;
+    }
+  }
+}
+@media (max-width: 800px) {
+  .gm-night {
+    --art: clamp(280px, 48svh, 500px);
+    --head: 64px;
+    --pad: max(20px, 5.6vw);
+    & .na-head {
+      background: linear-gradient(#090e23a1, transparent);
+    }
+    & .na-head .na-wide {
+      gap: 12px;
+    }
+    & .na-launch {
+      margin-left: auto;
+      padding: 8px 14px;
+      font-size: 12px;
+      gap: 5px;
+    }
+    & .na-menu {
+      display: flex;
+      width: 30px;
+      height: 40px;
+      font-size: 19px;
+    }
+    & .na-brand {
+      font-size: 20px;
+      gap: 4px;
+    }
+    & nav {
+      position: absolute;
+      top: var(--head);
+      left: var(--pad);
+      right: var(--pad);
+      border: 1px solid #fff2;
+      box-shadow: 0 20px 50px #02061c55;
+      background: #121d39f7;
+      border-radius: 20px;
+      display: none;
+    }
+    & nav[data-open='true'] {
+      display: grid;
+      padding: 14px;
+      gap: 0;
+      animation: na-in 0.32s var(--ease);
+    }
+    & nav a {
+      padding: 13px;
+      font-size: 16px;
+    }
+    & .na-stage {
+      z-index: 2;
+      background: var(--bg);
+    }
+    & .na-sky {
+      mask-image: linear-gradient(black 84%, transparent);
+    }
+    & .na-cover {
+      inset: 15% 0 5%;
+    }
+    & .na-cover img {
+      width: auto;
+      height: 75%;
+      max-width: 90%;
+    }
+    & main {
+      margin: 0;
+    }
+    & main section {
+      padding: 18px 0 48px;
+      min-height: calc(100svh - var(--art));
+      scroll-margin-top: var(--art);
+    }
+    & main :is(button, a, textarea) {
+      scroll-margin-top: calc(var(--art) + 16px);
+    }
+    & .na-text,
+    & main section:nth-child(even) .na-text {
+      width: min(100%, 480px);
+      margin: auto;
+    }
+    & #moon .na-text,
+    & #dawn .na-text {
+      text-align: center;
+    }
+    & #moon .na-caption,
+    & #dawn .na-caption,
+    & .na-actions {
+      justify-content: center;
+    }
+    & .na-caption {
+      font-size: 10px;
+      letter-spacing: 0.125em;
+      margin-bottom: 14px;
+    }
+    & .na-caption span {
+      display: none;
+    }
+    & h1 {
+      font-size: clamp(41px, 11.65vw, 61px);
+    }
+    & h2 {
+      font-size: clamp(32px, 8.5vw, 45px);
+    }
+    & p {
+      font-size: 15px;
+      line-height: 1.61;
+      margin: 16px auto 0;
+      text-wrap: balance;
+    }
+    & .na-actions {
+      gap: 16px;
+      margin-top: 22px;
+    }
+    & .na-primary {
+      font-size: 14px;
+      min-height: 48px;
+      padding: 12px 18px;
+    }
+    & .na-link {
+      font-size: 13px;
+      gap: 5px;
+    }
+    & .na-options {
+      margin: 18px 0 10px;
+    }
+    & .na-options button {
+      padding: 13px 0;
+      gap: 12px;
+    }
+    & .na-options small {
+      font-size: 14px;
+    }
+    & .na-write {
+      margin: 18px 0 10px;
+      padding: 15px 17px 6px;
+    }
+    & .na-write label {
+      font-size: 15px;
+    }
+    & .na-write textarea {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+    & .na-text > small {
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+    & .na-tools {
+      bottom: 0;
+    }
+    & .na-hint {
+      display: none;
+    }
+    & .na-tools button {
+      width: 35px;
+      height: 35px;
+      background: #10183850;
+    }
+    & .na-track a {
+      height: 38px;
+      font-size: 11px;
+    }
+    & .na-track i {
+      width: 19px;
+      margin: 0 3px;
+    }
+    & .na-track a[aria-current='step'] i {
+      width: 32px;
+    }
+    & .na-track a[aria-current='step'] span {
+      width: 20px;
+    }
+    & .na-faq {
+      display: block;
+      padding: 64px 0;
+    }
+    & .na-faq br {
+      display: none;
+    }
+    & summary {
+      font-size: 16px;
+      padding: 19px 0;
+    }
+    & footer.na-wide {
+      gap: 15px;
+      font-size: 12px;
+    }
+    & footer .na-brand {
+      flex-basis: 100%;
+      justify-content: flex-start;
+    }
+  }
+}
+@media (max-width: 380px) {
+  .gm-night {
+    --pad: 16px;
+    & .na-brand {
+      font-size: 17px;
+    }
+    & .na-launch {
+      padding: 8px 10px;
+    }
+    & .na-primary {
+      font-size: 13px;
+      padding: 10px 14px;
+    }
+    & .na-actions {
+      gap: 10px;
+    }
+    & .na-link {
+      font-size: 12px;
+    }
+  }
+}
+@media (max-width: 800px) and (max-height: 620px) {
+  .gm-night {
+    --art: 45svh;
+    --head: 51px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gm-night {
+    scroll-behavior: auto;
+    & * {
+      transition: none !important;
+      animation: none !important;
+    }
+    & .na-tools button,
+    & .na-hint {
+      display: none;
+    }
+  }
+}
+@media (min-width: 801px) {
+  .gm-night main section .na-text {
+    opacity: var(--fade, 1);
+    translate: 0 var(--shift, 0px);
+  }
+  .gm-night main section .na-text {
+    pointer-events: var(--events, auto);
+  }
+  .gm-night .na-text p {
+    text-wrap: balance;
+  }
+}
+.gm-night .na-head {
+  background: linear-gradient(#080f24ca, transparent);
+}
+.gm-night .na-head:has(nav[data-open='true']) {
+  background: #0c142d;
+}
+.gm-night .na-head nav a {
+  text-shadow: 0 1px 8px #0c142d;
+}
+.gm-night .na-track a:focus-visible {
+  border-radius: 10px;
+}
+.gm-night[data-sky='static'] .na-sky canvas {
+  visibility: hidden;
+}
+@media (min-width: 600px) and (max-width: 800px) and (max-height: 520px) {
+  .gm-night {
+    --art: 43svh;
+    --head: 50px;
+    & main section {
+      padding: 13px 0 20px;
+    }
+    & #moon .na-caption {
+      display: none;
+    }
+    & h1 {
+      font-size: clamp(27px, 5.4vw, 36px);
+    }
+    & h1 br {
+      display: none;
+    }
+    & #moon p {
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    & .na-actions {
+      margin-top: 13px;
+    }
+    & .na-primary {
+      min-height: 42px;
+      padding: 10px 15px;
+    }
+    & .na-hint {
+      display: none;
+    }
+  }
+}

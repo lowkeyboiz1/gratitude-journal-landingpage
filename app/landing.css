@@ -1,0 +1,1199 @@
+.gm-landing * {
+  box-sizing: border-box;
+}
+.gm-landing {
+  --ink: #302014;
+  --muted: #795e47;
+  --brown: #945315;
+  --gold: #ffbf38;
+  --line: #ecdfca;
+  --paper: #fffaf1;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gm-landing {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    16px/1.55 LandingGeist,
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.gm-landing button,
+.gm-landing a,
+.gm-landing summary {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    opacity 0.2s,
+    box-shadow 0.25s,
+    background-color 0.25s;
+  border: 0;
+  background: none;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.gm-landing a:hover,
+.gm-landing button:hover {
+  opacity: 0.85;
+}
+.gm-landing button:active,
+.gm-landing a:active {
+  opacity: 0.72;
+}
+.gm-landing :focus-visible {
+  outline: 3px solid #dc9711;
+  outline-offset: 5px;
+}
+.gm-landing svg {
+  flex: none;
+  width: 1.24em;
+  height: 1.24em;
+  vertical-align: middle;
+}
+.gm-landing img {
+  display: block;
+  max-width: 100%;
+}
+.gm-landing h1,
+.gm-landing h2,
+.gm-landing h3,
+.gm-landing p {
+  margin: 0;
+}
+.gm-landing h1,
+.gm-landing h2 {
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.11;
+  text-wrap: balance;
+}
+.gm-landing h1 {
+  font-size: clamp(52px, 5.45vw, 82px);
+  line-height: 1.12;
+}
+.gm-landing h2 {
+  font-size: clamp(38px, 3.75vw, 58px);
+  line-height: 1.16;
+}
+.gm-landing em,
+.gm-landing .suggest strong {
+  font-family: LandingLora, Georgia, serif;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.046em;
+}
+.gm-landing em {
+  color: var(--brown);
+}
+.gm-landing p {
+  color: var(--muted);
+  font-size: clamp(16px, 1.32vw, 19px);
+  line-height: 1.65;
+  max-width: 455px;
+  text-wrap: pretty;
+}
+.gm-landing .wrap {
+  width: min(86%, 1180px);
+  margin: auto;
+}
+.gm-landing .row,
+.gm-landing nav,
+.gm-landing .brand,
+.gm-landing .gold,
+.gm-landing .open,
+.gm-landing .eyebrow,
+.gm-landing .linebtn,
+.gm-landing .moods,
+.gm-landing .suggest,
+.gm-landing .suggest small,
+.gm-landing .steps button,
+.gm-landing .section-title,
+.gm-landing .memory-grid button > div,
+.gm-landing summary {
+  display: flex;
+  align-items: center;
+}
+.gm-landing .row {
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 84px;
+}
+.gm-landing nav {
+  gap: clamp(20px, 2.8vw, 44px);
+  font-weight: 550;
+  font-size: 15px;
+}
+.gm-landing .brand {
+  font-size: 25px;
+  gap: 6px;
+  font-weight: 790;
+  line-height: 1;
+  letter-spacing: -1.2px;
+  white-space: nowrap;
+}
+.gm-landing .brand img {
+  width: 40px;
+  filter: drop-shadow(0 3px 5px #bc7e1625);
+}
+.gm-landing .gold,
+.gm-landing .open {
+  border-radius: 100px;
+  font-weight: 670;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+  width: fit-content;
+}
+.gm-landing .open {
+  border: 1px solid #80551d40;
+  padding: 11px 20px;
+  font-size: 15px;
+  background: #fff7;
+  color: #553016;
+}
+.gm-landing .gold {
+  border: 1px solid #ffeb91e6;
+  color: #261608;
+  background: linear-gradient(#ffd764, #f6a728);
+  box-shadow:
+    0 6px 20px #e6961e4d,
+    inset 0 1px 0 #fff9;
+  padding: 15px 27px;
+  font-size: 17px;
+}
+.gm-landing .gold:hover {
+  opacity: 1;
+  box-shadow:
+    0 6px 26px #e6961e75,
+    inset 0 1px 0 #fffc;
+}
+.gm-landing .burger {
+  display: none;
+}
+.gm-landing .split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.gm-landing .split > * {
+  min-width: 0;
+}
+.gm-landing #top {
+  position: relative;
+  isolation: isolate;
+}
+.gm-landing header {
+  position: relative;
+  z-index: 4;
+}
+.gm-landing .intro {
+  z-index: 2;
+  position: relative;
+}
+.gm-landing .eyebrow {
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  margin-bottom: 20px;
+  color: #935412;
+}
+.gm-landing .eyebrow svg {
+  width: 19px;
+  height: 19px;
+}
+.gm-landing .intro p,
+.gm-landing .copy p {
+  margin: 24px 0 32px;
+}
+.gm-landing .phone {
+  display: block;
+  position: relative;
+  aspect-ratio: 390/844;
+  width: clamp(210px, 19.3vw, 285px);
+  background: #fff;
+  border: 5px solid #493325;
+  box-shadow:
+    0 0 0 2px #c4a47b,
+    0 0 0 3px #5d4438,
+    0 28px 50px #36190031;
+  border-radius: 13.2%/6.1%;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: zoom-in;
+}
+.gm-landing .phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: inherit;
+}
+.gm-landing .phone:hover {
+  opacity: 1;
+  box-shadow:
+    0 0 0 2px #ffdf8b,
+    0 0 0 3px #a97024,
+    0 22px 55px #33180038;
+}
+.gm-landing .sideBasket {
+  position: absolute;
+  pointer-events: none;
+}
+@keyframes gm-appear {
+  from {
+    opacity: 0.2;
+    translate: 0 6px;
+  }
+}
+.gm-landing .fade {
+  animation: gm-appear 0.42s var(--ease);
+}
+.gm-landing .linebtn {
+  width: fit-content;
+  gap: 10px;
+  color: var(--brown);
+  font-weight: 650;
+  border-bottom: 1px solid #c79554;
+  padding: 4px 0;
+}
+.gm-landing .prayer {
+  background: radial-gradient(ellipse at 50% 28%, #192e49, transparent 75%), #09182e;
+  color: #fff9ee;
+}
+.gm-landing .prayer p {
+  color: #f0e9da;
+}
+.gm-landing .prayer em,
+.gm-landing .prayer .eyebrow {
+  color: #ffd177;
+}
+.gm-landing .prayer .phone {
+  border-color: #10121c;
+  box-shadow:
+    0 0 0 2px #ab8d62,
+    0 0 0 3px #402b19,
+    0 22px 62px #0006;
+}
+.gm-landing #top {
+  background: linear-gradient(#fffdf7, #fff6df 65%, #fff0d0);
+}
+.gm-landing .mood-center {
+  text-align: center;
+  padding: 64px 0 86px;
+}
+.gm-landing .mood-center .eyebrow,
+.gm-landing .section-title .eyebrow {
+  justify-content: center;
+}
+.gm-landing .mood-center p {
+  margin: 22px auto;
+  max-width: 610px;
+}
+.gm-landing .moods {
+  justify-content: center;
+  gap: clamp(13px, 3vw, 46px);
+  margin: 48px auto 58px;
+}
+.gm-landing .moods button {
+  width: 17%;
+  font-weight: 600;
+  color: #725033;
+  position: relative;
+  transition: translate 0.3s var(--ease);
+}
+.gm-landing .moods button img {
+  width: 100%;
+  max-height: 174px;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 8px #9e4e0e26);
+}
+.gm-landing .moods button span {
+  display: inline-block;
+  padding: 7px 18px;
+  margin-top: 15px;
+  border-radius: 50px;
+  border: 1px solid transparent;
+}
+.gm-landing .moods button[aria-pressed='true'] span {
+  background: #ffdf92;
+  border-color: #da922c;
+  color: #593406;
+}
+.gm-landing .moods button[aria-pressed='true'] {
+  translate: 0 -12px;
+}
+.gm-landing .suggest {
+  max-width: 845px;
+  text-align: left;
+  justify-content: space-between;
+  gap: 15px;
+  margin: auto;
+  background: #fffdfa;
+  padding: 22px 28px;
+  border: 1px solid #efd9b7;
+  border-radius: 26px;
+  box-shadow: 0 15px 42px #d5901b14;
+}
+.gm-landing .suggest small {
+  gap: 6px;
+  color: var(--brown);
+  font-weight: 650;
+}
+.gm-landing .suggest strong {
+  display: block;
+  font-size: 21px;
+  line-height: 1.4;
+  margin-top: 6px;
+}
+.gm-landing .block {
+  padding: 92px 0;
+}
+.gm-landing .copy .linebtn {
+  font-size: 17px;
+}
+.gm-landing .fan,
+.gm-landing .prayer-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5%;
+  isolation: isolate;
+}
+.gm-landing .fan {
+  min-height: 515px;
+}
+.gm-landing .fan:before {
+  content: '';
+  position: absolute;
+  inset: 7% 3%;
+  border-radius: 60% 45% 55% 48%;
+  background: #ffedc7;
+  z-index: -1;
+  transform: rotate(-10deg);
+}
+.gm-landing .fan .phone {
+  width: 40%;
+  max-width: 224px;
+  transform: rotate(-6deg);
+  margin-top: 0;
+}
+.gm-landing .fan .phone + button {
+  transform: rotate(6deg);
+  margin-top: 50px;
+}
+.gm-landing .fan .phone:hover {
+  z-index: 3;
+}
+.gm-landing .thanks {
+  background: #fffcf7;
+}
+.gm-landing .fan {
+  gap: 0;
+}
+.gm-landing .fan button:first-child {
+  margin-right: -16%;
+  transform: rotate(-10deg);
+}
+.gm-landing .fan button:nth-child(2) {
+  transform: none;
+  z-index: 2;
+  margin: 0;
+}
+.gm-landing .fan button:last-child {
+  margin-left: -16%;
+  transform: rotate(10deg);
+  margin-top: 0;
+}
+.gm-landing .fan button:hover {
+  z-index: 3;
+}
+.gm-landing .prayer .wrap {
+  gap: 10%;
+}
+.gm-landing .prayer-stage:before {
+  content: '';
+  position: absolute;
+  inset: 4% 1%;
+  border-radius: 48%;
+  border: 1px solid #dabc7e55;
+  background: url('../assets/night.webp') center/cover;
+  z-index: -1;
+}
+.gm-landing .prayer-stage .phone {
+  width: clamp(212px, 18vw, 265px);
+}
+.gm-landing .sideBasket {
+  width: 25%;
+  right: 0;
+  bottom: 0;
+  filter: drop-shadow(0 10px 15px #0002);
+}
+.gm-landing .steps {
+  margin-top: 34px;
+}
+.gm-landing .steps button {
+  text-align: left;
+  width: 100%;
+  gap: 16px;
+  padding: 17px 0;
+  font-size: 19px;
+  font-weight: 630;
+  color: #cdd5df;
+  border-top: 1px solid #ffffff24;
+}
+.gm-landing .steps button span:first-child {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.gm-landing .steps button svg {
+  margin-left: auto;
+  width: 18px;
+}
+.gm-landing .steps button small {
+  display: block;
+  color: #eee8df;
+  font-size: 16px;
+  font-weight: 400;
+  max-width: 380px;
+  margin-top: 7px;
+}
+.gm-landing .steps button[aria-pressed='false'] small {
+  display: none;
+}
+.gm-landing .steps button[aria-pressed='true'] {
+  color: #ffd472;
+}
+.gm-landing .steps button[aria-pressed='true'] svg {
+  transform: rotate(90deg);
+}
+.gm-landing .remember {
+  background: #fff9ee;
+}
+.gm-landing .section-title {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 46px;
+}
+.gm-landing .memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.gm-landing .memory-grid button {
+  display: block;
+  text-align: left;
+  height: 425px;
+  overflow: hidden;
+  padding: 30px 28px 0;
+  background: #faebcf;
+  border-radius: 30px;
+  box-shadow: inset 0 0 0 1px #69410c0d;
+}
+.gm-landing .memory-grid button:hover {
+  opacity: 1;
+}
+.gm-landing .memory-grid button:hover img {
+  translate: 0 -6px;
+}
+.gm-landing .memory-grid button:nth-child(2) {
+  background: #f6ded0;
+}
+.gm-landing .memory-grid button:last-child {
+  background: #e8ecdc;
+}
+.gm-landing .memory-grid button > div {
+  justify-content: space-between;
+  font-size: 23px;
+  letter-spacing: -0.045em;
+}
+.gm-landing .memory-grid p {
+  font-size: 15px;
+  margin: 7px 0 26px;
+}
+.gm-landing .memory-grid button svg {
+  width: 20px;
+}
+.gm-landing .memory-grid img {
+  display: block;
+  width: 90%;
+  max-width: 265px;
+  margin: auto;
+  border-radius: 22px;
+  box-shadow: 0 15px 30px #78451017;
+  transition: translate 0.25s ease-out;
+}
+.gm-landing .moment {
+  background: #ffefd0;
+}
+.gm-landing .moment .wrap {
+  position: relative;
+  padding: 80px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 40px;
+}
+.gm-landing .moment img {
+  width: 26%;
+  max-height: 300px;
+  object-fit: contain;
+  filter: drop-shadow(0 13px 12px #6a3e111a);
+}
+.gm-landing .moment-copy {
+  max-width: 550px;
+}
+.gm-landing .moment-copy p {
+  margin: 16px 0 24px;
+}
+.gm-landing .moment h2 {
+  font-size: clamp(32px, 3.2vw, 47px);
+}
+.gm-landing .moment {
+  background: #fffdf7;
+}
+.gm-landing .faq .wrap {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 8%;
+}
+.gm-landing .faq {
+  background: #fffcf7;
+}
+.gm-landing .faq details {
+  border-bottom: 1px solid var(--line);
+  padding: 21px 0;
+}
+.gm-landing .faq summary {
+  font-size: 18px;
+  font-weight: 620;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+}
+.gm-landing .faq summary::-webkit-details-marker {
+  display: none;
+}
+.gm-landing .faq summary svg {
+  width: 19px;
+  color: var(--brown);
+}
+.gm-landing details[open] summary svg {
+  transform: rotate(45deg);
+}
+.gm-landing .faq p {
+  font-size: 16px;
+  margin-top: 12px;
+  max-width: 580px;
+}
+.gm-landing .closing {
+  padding: 90px 0;
+  background: #fcf5eb url('../assets/desk.webp') right center/auto 100% no-repeat;
+  position: relative;
+  isolation: isolate;
+}
+.gm-landing .closing .gold {
+  margin-top: 30px;
+}
+.gm-landing footer .row {
+  justify-content: start;
+  font-size: 14px;
+  padding: 25px 0;
+}
+.gm-landing footer .brand {
+  margin-right: auto;
+  font-size: 21px;
+}
+.gm-landing dialog {
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+  max-height: none;
+  color: white;
+  text-align: center;
+}
+.gm-landing dialog::backdrop {
+  background: #110b06df;
+  backdrop-filter: blur(6px);
+}
+.gm-landing dialog img {
+  width: min(86vw, 38vh, 400px);
+  max-height: 80dvh;
+  object-fit: contain;
+  border-radius: 23px;
+  margin: auto;
+}
+.gm-landing dialog p {
+  font-size: 15px;
+  color: white;
+  margin: 8px 0 0;
+}
+.gm-landing dialog button {
+  width: 36px;
+  height: 36px;
+  background: white;
+  color: var(--ink);
+  border-radius: 50%;
+  position: absolute;
+  right: -14px;
+  top: -14px;
+  box-shadow: 0 2px 10px #0003;
+}
+@media (max-width: 1080px) {
+  .gm-landing .wrap {
+    width: 89%;
+  }
+  .gm-landing .intro p {
+    max-width: 385px;
+  }
+  .gm-landing .gold {
+    font-size: 15px;
+    padding: 13px 21px;
+  }
+  .gm-landing .memory-grid {
+    gap: 13px;
+  }
+  .gm-landing .memory-grid button {
+    padding: 22px 18px 0;
+    height: 354px;
+  }
+  .gm-landing .memory-grid button > div {
+    font-size: 20px;
+  }
+  .gm-landing .memory-grid p {
+    font-size: 14px;
+  }
+  .gm-landing .fan {
+    min-height: 426px;
+  }
+  .gm-landing .closing {
+    background-size: 72% auto;
+  }
+}
+@media (max-width: 900px) {
+  .gm-landing .row {
+    gap: 13px;
+  }
+  .gm-landing nav {
+    gap: 13px;
+    font-size: 14px;
+  }
+  .gm-landing .open {
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+  .gm-landing .brand {
+    font-size: 22px;
+  }
+  .gm-landing .memory-grid button {
+    height: 324px;
+  }
+  .gm-landing .steps button {
+    font-size: 17px;
+  }
+  .gm-landing .steps button small {
+    font-size: 15px;
+  }
+}
+@media (max-width: 800px) {
+  .gm-landing .wrap {
+    width: min(89%, 570px);
+  }
+  .gm-landing header .wrap {
+    width: 90%;
+  }
+  .gm-landing .row {
+    min-height: 66px;
+  }
+  .gm-landing .brand {
+    font-size: 21px;
+    gap: 4px;
+  }
+  .gm-landing .brand img {
+    width: 34px;
+  }
+  .gm-landing .open {
+    margin-left: auto;
+    font-size: 13px;
+    padding: 8px 13px;
+    gap: 6px;
+  }
+  .gm-landing .burger {
+    display: block;
+    font-size: 20px;
+    line-height: 1;
+  }
+  .gm-landing .row {
+    gap: 12px;
+  }
+  .gm-landing nav {
+    display: none;
+  }
+  .gm-landing nav.expanded {
+    display: grid;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 5%;
+    width: 90%;
+    padding: 10px 22px;
+    background: #fffaf1;
+    color: var(--ink);
+    border-radius: 22px;
+    box-shadow: 0 20px 44px #27180933;
+    font-size: 16px;
+  }
+  .gm-landing nav a {
+    padding: 13px 0;
+  }
+  .gm-landing nav a + a {
+    border-top: 1px solid var(--line);
+  }
+  .gm-landing .split,
+  .gm-landing .faq .wrap {
+    grid-template-columns: 100%;
+    gap: 32px;
+    min-height: 0;
+  }
+  .gm-landing .intro {
+    text-align: center;
+  }
+  .gm-landing .eyebrow {
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  .gm-landing .intro .eyebrow {
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: center;
+  }
+  .gm-landing h1 {
+    font-size: clamp(39px, 10.8vw, 59px);
+  }
+  .gm-landing .intro p {
+    margin: 18px auto 24px;
+    max-width: 395px;
+    line-height: 1.55;
+  }
+  .gm-landing .gold {
+    padding: 12px 20px;
+  }
+  .gm-landing .block {
+    padding: 56px 0;
+  }
+  .gm-landing .mood-center {
+    padding: 40px 0 48px;
+  }
+  .gm-landing .mood-center h1 em {
+    display: block;
+  }
+  .gm-landing .moods {
+    gap: 6px;
+    margin: 38px auto 25px;
+  }
+  .gm-landing .moods button {
+    width: 19%;
+    font-size: 11px;
+  }
+  .gm-landing .moods button span {
+    padding: 5px 2px;
+    width: 100%;
+    margin-top: 10px;
+    white-space: nowrap;
+  }
+  .gm-landing .suggest {
+    padding: 19px;
+    flex-direction: column;
+    text-align: center;
+  }
+  .gm-landing .suggest small {
+    justify-content: center;
+  }
+  .gm-landing .suggest strong {
+    font-size: 19px;
+    line-height: 1.35;
+    margin-top: 10px;
+    min-height: 52px;
+  }
+  .gm-landing .suggest .gold {
+    width: 100%;
+  }
+  .gm-landing h2 {
+    font-size: clamp(32px, 8.5vw, 44px);
+  }
+  .gm-landing .fan,
+  .gm-landing .prayer-stage {
+    width: min(100%, 436px);
+    margin: auto;
+  }
+  .gm-landing .fan {
+    order: 2;
+    min-height: 0;
+  }
+  .gm-landing .fan .phone {
+    border-width: 3px;
+    width: 42%;
+    transform: rotate(-4deg);
+  }
+  .gm-landing .fan .phone + button {
+    transform: rotate(4deg);
+  }
+  .gm-landing .prayer .wrap {
+    gap: 30px;
+  }
+  .gm-landing .prayer-stage .phone {
+    width: 53%;
+  }
+  .gm-landing .steps {
+    margin-top: 20px;
+  }
+  .gm-landing .steps button {
+    gap: 12px;
+    padding: 15px 0;
+  }
+  .gm-landing .copy p {
+    margin: 18px 0 20px;
+  }
+  .gm-landing .copy .linebtn {
+    font-size: 15px;
+  }
+  .gm-landing .section-title {
+    margin-bottom: 26px;
+  }
+  .gm-landing .memory-grid {
+    grid-template-columns: 1fr;
+  }
+  .gm-landing .memory-grid button {
+    position: relative;
+    height: auto;
+    min-height: 160px;
+    padding: 20px;
+    text-align: left;
+  }
+  .gm-landing .memory-grid button > div,
+  .gm-landing .memory-grid p {
+    width: 56%;
+  }
+  .gm-landing .memory-grid button > div {
+    font-size: 19px;
+    display: block;
+    line-height: 1.25;
+  }
+  .gm-landing .memory-grid button svg {
+    margin-left: 3px;
+    width: 16px;
+  }
+  .gm-landing .memory-grid p {
+    margin-bottom: 0;
+  }
+  .gm-landing .memory-grid img {
+    position: absolute;
+    top: 20px;
+    right: 5%;
+    width: 35%;
+    border-radius: 11px;
+    transform: rotate(4deg);
+  }
+  .gm-landing .moment .wrap {
+    padding: 54px 0;
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+  }
+  .gm-landing .moment img {
+    width: 66%;
+  }
+  .gm-landing .moment .linebtn {
+    margin: auto;
+  }
+  .gm-landing .moment h2 {
+    font-size: 32px;
+  }
+  .gm-landing .faq summary {
+    font-size: 16px;
+  }
+  .gm-landing .faq details {
+    padding: 16px 0;
+  }
+  .gm-landing .faq .wrap {
+    display: grid;
+    gap: 12px;
+  }
+  .gm-landing .faq br {
+    display: none;
+  }
+  .gm-landing .faq h2 em:before {
+    content: ' ';
+  }
+  .gm-landing .closing {
+    padding: 42px 0 210px;
+    text-align: center;
+    background-size: 550px auto;
+    background-position: right bottom;
+  }
+  .gm-landing .closing .gold {
+    margin: 20px auto 0;
+  }
+  .gm-landing footer .row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    font-size: 13px;
+  }
+  .gm-landing footer .brand {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 380px) {
+  .gm-landing .brand {
+    font-size: 18px;
+  }
+  .gm-landing .brand img {
+    width: 29px;
+  }
+  .gm-landing .open {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+  .gm-landing .row {
+    gap: 9px;
+  }
+  .gm-landing .moods button {
+    font-size: 10px;
+  }
+  .gm-landing .intro .eyebrow {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gm-landing *,
+  .gm-landing *:before,
+  .gm-landing *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.gm-landing .section-title p {
+  margin-top: 20px;
+  text-align: center;
+}
+.gm-landing blockquote {
+  font:
+    italic 21px/1.6 LandingLora,
+    serif;
+  margin: 20px 0 28px;
+  padding-left: 17px;
+  border-left: 3px solid #f5af2c;
+  max-width: 400px;
+}
+.gm-landing .memory-grid button {
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #fffcf7;
+}
+.gm-landing .remember {
+  background: #fff0d0;
+}
+.gm-landing .moment {
+  background: #fff7e8;
+}
+@media (max-width: 800px) {
+  .gm-landing .moods {
+    gap: 3px;
+  }
+  .gm-landing .moods button {
+    width: 20%;
+  }
+  .gm-landing .moods button span {
+    font-size: clamp(10px, 2.8vw, 14px);
+  }
+  .gm-landing .moods button[aria-pressed='true'] span {
+    padding-inline: 0;
+  }
+  .gm-landing .mood-center {
+    padding: 32px 0 40px;
+  }
+  .gm-landing .moods button[aria-pressed='true'] img {
+    filter: drop-shadow(0 6px 14px #ffa51e64);
+  }
+}
+@media (max-width: 380px) {
+  .gm-landing .moods button span {
+    letter-spacing: -0.03em;
+  }
+}
+.gm-landing {
+  width: 100%;
+  height: 100dvh;
+  overflow: auto;
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+.gm-landing:has(dialog[open]) {
+  overflow: hidden;
+}
+.gm-landing dialog {
+  margin: auto;
+}
+.gm-landing .phone img {
+  object-fit: fill;
+}
+.gm-landing .moods button img {
+  aspect-ratio: 1;
+  height: auto;
+}
+.gm-landing .memory-grid img,
+.gm-landing .moment img,
+.gm-landing .sideBasket,
+.gm-landing .brand img {
+  height: auto;
+}
+.gm-landing .steps button {
+  min-height: 54px;
+}
+.gm-landing .steps button[aria-pressed='false'] small {
+  display: none;
+}
+.gm-landing .menu-area {
+  display: contents;
+}
+.gm-landing .burger {
+  min-width: 36px;
+  min-height: 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gm-landing {
+    scroll-behavior: auto;
+  }
+}
+
+.gm-landing dialog button {
+  display: grid;
+  place-items: center;
+}
+
+@media (min-width: 801px) and (max-width: 1000px) {
+  .gm-landing .moods button span {
+    padding-inline: 7px;
+    white-space: nowrap;
+  }
+}
+
+.gm-landing .moods button::before {
+  content: '';
+  position: absolute;
+  inset: -18% -12% 5%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #ffce6375, #ffda6924 44%, transparent 68%);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+}
+.gm-landing .moods button[aria-pressed='true']::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gm-landing .intro,
+  .gm-landing .suggest {
+    animation: gm-appear 0.6s var(--ease) backwards;
+  }
+  .gm-landing .suggest {
+    animation-delay: 0.2s;
+  }
+  .gm-landing .moods button img {
+    transition: rotate 0.45s var(--ease), translate 0.45s var(--ease);
+  }
+  .gm-landing .steps button svg,
+  .gm-landing .faq summary svg {
+    transition: transform 0.3s var(--ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .gm-landing .moods button:hover {
+      opacity: 1;
+    }
+    .gm-landing .moods button:hover img {
+      translate: 0 -5px;
+      rotate: -4deg;
+    }
+    .gm-landing .moods button:nth-child(even):hover img {
+      rotate: 4deg;
+    }
+  }
+}
+
+@keyframes gm-sky-in {
+  from { opacity: 0; }
+}
+@keyframes gm-open-fan {
+  from { transform: translateX(var(--stack)) translateY(6%); }
+}
+@keyframes gm-slide-photo {
+  from { transform: translateY(64px) rotate(-3deg); }
+}
+@keyframes gm-lift-paper {
+  from { transform: translateY(12%) rotate(11deg); }
+  to { transform: translateY(-8%) rotate(-5deg); }
+}
+@keyframes gm-rise {
+  from { opacity: 0.6; translate: 0 20px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Use the landing page's native scroll container, including anchor navigation. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .gm-landing .fan {
+      view-timeline: --gm-fan;
+    }
+    .gm-landing .fan button:first-child {
+      --stack: 54%;
+    }
+    .gm-landing .fan button:last-child {
+      --stack: -54%;
+    }
+    .gm-landing .fan button:first-child,
+    .gm-landing .fan button:last-child {
+      animation: gm-open-fan linear both;
+      animation-timeline: --gm-fan;
+      animation-range: entry 0% cover 46%;
+    }
+    .gm-landing .memory-grid button {
+      view-timeline: --gm-card;
+    }
+    .gm-landing .memory-grid button:nth-child(2) {
+      --delay: 5%;
+    }
+    .gm-landing .memory-grid button:last-child {
+      --delay: 10%;
+    }
+    .gm-landing .memory-grid button img {
+      animation: gm-slide-photo ease-out both;
+      animation-timeline: --gm-card;
+      animation-range: cover var(--delay, 0%) cover 46%;
+    }
+    .gm-landing .moment img,
+    .gm-landing .sideBasket {
+      animation: gm-lift-paper linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .gm-landing .copy,
+    .gm-landing .section-title,
+    .gm-landing .moment-copy,
+    .gm-landing .closing .wrap {
+      animation: gm-rise ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 33%;
+    }
+  }
+}
