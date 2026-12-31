@@ -486,8 +486,8 @@ export function gratitudeBasket(parent: T.Group, kit: Kit, glow: T.Texture) {
         ripple.visible = false
       }
 
-      // Floating gratitude slip while typing, tumbling into basket when dropped
-      const inWriteChapter = ease(p, 0.6, 1.0) * (1 - ease(p, 1.35, 1.75))
+      // Floating gratitude slip while typing, tumbling into basket when dropped (p=1 Gratitude)
+      const inWriteChapter = ease(p, 0.56, 0.96) * (1 - ease(p, 1.32, 1.68))
       if (dropAge >= 0 && dropAge < 1.05) {
         const u = dropAge / 1.05
         dropSlip.visible = true
@@ -505,9 +505,9 @@ export function gratitudeBasket(parent: T.Group, kit: Kit, glow: T.Texture) {
         dropSlip.visible = false
       }
 
-      // Ambient rising wish stars during Night Garden
+      // Ambient rising wish stars during Night Garden (p=4 Prayer)
       wishStars.forEach(({ g, mesh, aura }, i) => {
-        const active = ease(p, 2.42, 2.88) * (1 - ease(p, 3.38, 3.85))
+        const active = ease(p, 3.45, 3.92) * (1 - ease(p, 4.32, 4.78))
         g.visible = active > 0.01
         if (!g.visible) return
         const cycle = (t * 0.32 + i * 0.15) % 1
@@ -636,20 +636,21 @@ export function memoryCarousel(parent: T.Group, kit: Kit) {
         lastSignature = sig
       }
 
-      const memShow = ease(p, 1.44, 1.9) * (1 - ease(p, 2.28, 2.7))
+      // Real 6-chapter range: ONLY active in Memory chapter (p=2), exits cleanly BEFORE Garden rises at p=2.52!
+      const memShow = ease(p, 1.44, 1.88) * (1 - ease(p, 2.16, 2.48))
       holder.visible = memShow > 0.01
       if (!holder.visible) return
 
-      const unfold = ease(p, 1.66, 1.96) * (1 - ease(p, 2.26, 2.66))
+      const unfold = ease(p, 1.62, 1.94) * (1 - ease(p, 2.14, 2.44))
       const drawPulse = drawAge >= 0 && drawAge < 0.72 ? sin((drawAge / 0.72) * PI) : 0
-      const slide = Math.max(0, ease(p, 1.72, 2.0) * (1 - ease(p, 2.26, 2.66)) - drawPulse * 0.6)
+      const slide = Math.max(0, ease(p, 1.68, 1.96) * (1 - ease(p, 2.14, 2.44)) - drawPulse * 0.6)
 
-      envelope.position.set(0.76, -0.44 + 0.72 * memShow + 0.05 * sin(t * 1.1), 0.56)
-      envelope.scale.setScalar(0.32 + 0.36 * memShow)
+      envelope.position.set(0.84, -0.44 + 0.68 * memShow + 0.045 * sin(t * 1.1), 0.54)
+      envelope.scale.setScalar(0.32 + 0.37 * memShow)
       envelope.rotation.set(
-        -0.06 + 0.035 * sin(t * 0.9),
-        -0.14 + 0.065 * sin(t * 0.7) + drawPulse * 0.2,
-        0.02 + 0.02 * cos(t)
+        -0.06 + 0.032 * sin(t * 0.9),
+        -0.14 + 0.06 * sin(t * 0.7) + drawPulse * 0.18,
+        0.015 + 0.016 * cos(t)
       )
 
       hinge.rotation.x = PI * 0.94 * unfold
@@ -658,18 +659,19 @@ export function memoryCarousel(parent: T.Group, kit: Kit) {
       seal.scale.setScalar(1 - 0.35 * unfold)
 
       letterGroup.visible = unfold > 0.04
-      letterGroup.position.set(0, 1.42 * slide, 0.035 * unfold)
-      letterGroup.rotation.z = -0.028 * slide
+      letterGroup.position.set(0, 1.38 * slide, 0.035 * unfold)
+      letterGroup.rotation.z = -0.024 * slide
 
-      // Helical ribbon vortex orbiting around the hero envelope & drifting out of the basket
+      // Outer rear-crescent envelope halo strictly BEHIND the open hero letter (zero clipping!)
       orbiters.forEach((mini, i) => {
-        const angle = (i / orbiters.length) * tau + t * 0.28 + spinOffset
-        const rx = 2.15 + 0.26 * sin(i * 1.9 + t * 0.6)
+        const angle = (i / orbiters.length) * tau + t * 0.22 + spinOffset * 0.6
+        const rx = 2.65 + 0.2 * sin(i * 1.7 + t * 0.5)
         const ry = 0.95 + sin(angle * 2) * 0.42
-        const rz = -0.45 + sin(angle) * 0.95
-        mini.position.set(0.18 + cos(angle) * rx, ry - (1 - memShow) * 1.2, rz)
-        mini.rotation.set(0.24 * sin(t + i), -angle * 0.4, 0.28 * cos(angle + t * 0.5))
-        mini.scale.setScalar(memShow * (0.64 + 0.28 * (rz + 1)))
+        const rawZ = -0.78 + sin(angle) * 0.42
+        const rz = Math.min(-0.42, rawZ)
+        mini.position.set(0.28 + cos(angle) * rx, ry + 0.35 - (1 - memShow) * 1.25, rz)
+        mini.rotation.set(0.22 * sin(t + i), -cos(angle) * 0.34, 0.24 * cos(angle + t * 0.5))
+        mini.scale.setScalar(memShow * (0.68 + 0.14 * cos(angle * 2)))
       })
     },
     dispose() {
@@ -726,12 +728,13 @@ export function keepsakeCard(parent: T.Group, kit: Kit) {
     holder,
     card,
     update(p: number, t: number, message: string, moodLabel: string, theme: RibbonTheme, flipAngle: number) {
-      const show = ease(p, 3.38, 3.88)
+      // Real 6-chapter range: ONLY active in Keepsake chapter (p=5)
+      const show = ease(p, 4.38, 4.86)
       holder.visible = show > 0.01
       if (!holder.visible) return
 
       ringMat.color.set(RIBBON_THEME_MAP[theme].haloHex)
-      ringMat.opacity = show * 0.45
+      ringMat.opacity = show * 0.48
 
       const frontSig = `${theme}::${moodLabel}`
       if (frontSig !== lastFrontSig) {
@@ -747,12 +750,12 @@ export function keepsakeCard(parent: T.Group, kit: Kit) {
         lastBackSig = backSig
       }
 
-      holder.position.set(-0.68, -0.4 + 1.04 * show + 0.05 * sin(t * 1.05), 0.6)
-      holder.scale.setScalar(0.32 + 0.42 * show)
+      holder.position.set(-0.92, -0.48 + 1.1 * show + 0.045 * sin(t * 1.05), 0.58)
+      holder.scale.setScalar(0.34 + 0.41 * show)
       card.rotation.set(
-        -0.04 + 0.03 * cos(t * 0.85),
-        0.14 + flipAngle * PI + 0.08 * sin(t * 0.72),
-        -0.025 + 0.018 * sin(t * 0.9)
+        -0.04 + 0.028 * cos(t * 0.85),
+        0.16 + flipAngle * PI + 0.075 * sin(t * 0.72),
+        -0.022 + 0.016 * sin(t * 0.9)
       )
       orbitalRing.rotation.z = -0.32 + t * 0.14
       orbitalRing.rotation.x = 1.18 + sin(t * 0.5) * 0.08
@@ -836,32 +839,46 @@ export function appPhone(parent: T.Group, kit: Kit, glow: T.Texture, refresh: ()
     if (!bank.has(id)) {
       const map = loader.load(screens[id].image.src, refresh)
       map.colorSpace = T.SRGBColorSpace
-      map.anisotropy = 4
+      map.anisotropy = 8
+      map.minFilter = T.LinearMipmapLinearFilter
+      map.magFilter = T.LinearFilter
       bank.set(id, map)
     }
     return bank.get(id)!
   }
 
+  let wasVisible = false
+
   return {
     phone,
     face,
     update(p: number, t: number, screen: Screen, dt: number, still: boolean, night: number) {
-      if (p > 0.4) getTexture(screen)
+      if (p > 0.35) getTexture(screen)
 
-      const ch1 = ease(p, 0.6, 1.0) * (1 - ease(p, 1.32, 1.7))
-      const ch3 = ease(p, 2.48, 2.9) * (1 - ease(p, 3.24, 3.68))
-      const show = Math.max(ch1, ch3)
+      // Real 6-chapter range: Gratitude (p=1) and Night Garden Prayer (p=4)
+      const ch1 = ease(p, 0.56, 0.96) * (1 - ease(p, 1.32, 1.66))
+      const ch4 = ease(p, 3.48, 3.92) * (1 - ease(p, 4.26, 4.64))
+      const show = Math.max(ch1, ch4)
 
-      phone.visible = show > 0.01
-      if (!phone.visible) return
+      const nowVisible = show > 0.01
+      if (!nowVisible) {
+        phone.visible = false
+        previous.visible = false
+        wasVisible = false
+        return
+      }
+      phone.visible = true
 
       const map = getTexture(screen)
       if (face.material.map !== map && map.image) {
-        if (face.material.map && !still) {
+        // Only crossfade when switching screens while ALREADY visible (zero ghosting across chapters!)
+        if (wasVisible && face.material.map && !still) {
           previous.material.map = face.material.map
           previous.material.opacity = 1
           previous.material.needsUpdate = true
           previous.visible = true
+        } else {
+          previous.visible = false
         }
         face.material.map = map
         face.material.needsUpdate = true
@@ -869,19 +886,23 @@ export function appPhone(parent: T.Group, kit: Kit, glow: T.Texture, refresh: ()
       }
 
       if (previous.visible) {
-        previous.material.opacity = Math.max(0, previous.material.opacity - dt * 4.8)
+        previous.material.opacity = Math.max(0, previous.material.opacity - dt * 5.2)
         previous.visible = previous.material.opacity > 0 && !still
       }
 
       if (!face.material.map) {
         phone.visible = false
+        wasVisible = false
         return
       }
 
-      backlight.material.opacity = show * (0.14 + night * 0.28)
-      phone.position.set(-1.2 - (1 - show) * 1.1, 0.98 + 0.055 * sin(t * 0.95) - (1 - show) * 2.4, 0.48)
-      phone.rotation.set(0.14 * (1 - show), 0.2 + 0.045 * cos(t * 0.72), -0.035)
-      phone.scale.setScalar(0.67 * (0.55 + 0.45 * show))
+      wasVisible = true
+      backlight.material.opacity = show * (0.14 + night * 0.3)
+      const isPray = ch4 >= ch1
+      const phoneX = isPray ? -1.32 - (1 - show) * 0.9 : -1.56 - (1 - show) * 0.85
+      phone.position.set(phoneX, 0.94 + 0.05 * sin(t * 0.95) - (1 - show) * 1.9, 0.46)
+      phone.rotation.set(0.12 * (1 - show), 0.2 + 0.04 * cos(t * 0.72), -0.03)
+      phone.scale.setScalar((isPray ? 0.65 : 0.62) * (0.6 + 0.4 * show))
     },
     dispose() {
       bank.forEach((m) => m.dispose())
@@ -924,9 +945,9 @@ export function nightMoon(parent: T.Group, glow: T.Texture) {
   return (night: number, t: number) => {
     holder.visible = night > 0.02
     if (!holder.visible) return
-    holder.position.set(1.62, 1.62 + 0.06 * sin(t * 0.78) + (1 - night) * 2.2, -1.8)
-    holder.rotation.z = 0.16 + 0.08 * sin(t * 0.5)
-    holder.scale.setScalar(0.56 + 0.36 * night)
-    aura.material.opacity = night * 0.56
+    holder.position.set(1.78, 1.88 + 0.055 * sin(t * 0.78) + (1 - night) * 2.1, -2.1)
+    holder.rotation.z = 0.16 + 0.07 * sin(t * 0.5)
+    holder.scale.setScalar(0.56 + 0.38 * night)
+    aura.material.opacity = night * 0.62
   }
 }

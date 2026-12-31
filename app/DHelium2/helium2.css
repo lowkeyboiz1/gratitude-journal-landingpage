@@ -1,0 +1,1171 @@
+.gm-dh2 {
+  --ink: #fff8ea;
+  --muted: rgba(238, 226, 204, 0.76);
+  --subtle: rgba(226, 212, 188, 0.56);
+  --gold: #f6c462;
+  --gold-bright: #ffe199;
+  --gold-ink: #1a1206;
+  --glass: rgba(8, 13, 28, 0.56);
+  --glass-strong: rgba(8, 13, 28, 0.8);
+  --glass-soft: rgba(255, 248, 232, 0.06);
+  --hairline: rgba(238, 198, 118, 0.24);
+  --hairline-strong: rgba(246, 196, 98, 0.58);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --scroll-pct: 0;
+  --faq-dim: 0;
+  --pad: clamp(20px, 4.5vw, 64px);
+
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow-x: clip;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: #060a16;
+  color: var(--ink);
+  font:
+    15px/1.58 LandingGeist,
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.gm-dh2::-webkit-scrollbar {
+  display: none;
+}
+
+.gm-dh2 *,
+.gm-dh2 *::before,
+.gm-dh2 *::after {
+  box-sizing: border-box;
+}
+
+.gm-dh2 :where(h1, h2, h3, p, blockquote) {
+  margin: 0;
+}
+
+.gm-dh2 :where(a, button, summary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    opacity 0.22s var(--ease),
+    background-color 0.28s var(--ease),
+    border-color 0.28s var(--ease),
+    color 0.28s var(--ease),
+    box-shadow 0.28s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gm-dh2 :where(a, button, summary):active {
+  opacity: 0.8;
+}
+
+.gm-dh2 :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.gm-dh2 svg {
+  width: 1.05em;
+  height: 1.05em;
+  stroke-width: 1.75;
+  flex: none;
+}
+
+/* ── Full-bleed Fixed WebGL2 Stage ── */
+.dh2-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 35%, #1d2848 0%, #090e20 62%, #040712 100%);
+}
+
+.dh2-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.85s var(--ease);
+}
+
+.gm-dh2[data-helium='live'] .dh2-stage canvas {
+  opacity: 1;
+}
+
+.dh2-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0.28;
+  pointer-events: none;
+  transition: opacity 0.7s var(--ease);
+}
+
+.gm-dh2[data-helium='live'] .dh2-fallback {
+  opacity: 0;
+}
+
+/* Subtle cinematic edge vignette that keeps center crystal-bright */
+.dh2-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(4, 7, 18, 0) 42%, rgba(4, 7, 18, 0.54) 100%),
+    linear-gradient(180deg, rgba(4, 7, 18, 0.34) 0%, rgba(4, 7, 18, 0) 18%, rgba(4, 7, 18, 0) 72%, rgba(4, 7, 18, 0.62) 100%);
+}
+
+/* ── Top Hairline Scroll Progress ── */
+.dh2-progress-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 50;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-pct));
+  background: linear-gradient(90deg, #f6c462 0%, #7fd9bc 42%, #8eb8ff 72%, #ffd982 100%);
+}
+
+/* ── Minimal Floating Architectural Top Header ── */
+.dh2-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px var(--pad);
+  pointer-events: none;
+}
+
+.dh2-header > * {
+  pointer-events: auto;
+}
+
+.dh2-brand {
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(18px) saturate(135%);
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.dh2-brand img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.dh2-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+
+.dh2-nav a {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 520;
+  color: var(--muted);
+}
+
+.dh2-nav a:hover {
+  color: var(--ink);
+  background: var(--glass-soft);
+}
+
+.dh2-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dh2-app-cta {
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: linear-gradient(135deg, rgba(246, 196, 98, 0.94) 0%, rgba(226, 160, 56, 0.94) 100%);
+  color: var(--gold-ink);
+  box-shadow: 0 8px 28px rgba(245, 182, 60, 0.24);
+}
+
+.dh2-app-cta:hover {
+  background: linear-gradient(135deg, #ffe094 0%, #f0b44c 100%);
+}
+
+.dh2-menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(18px);
+}
+
+/* Mobile Slide Drawer */
+.dh2-mobile-menu {
+  position: fixed;
+  top: 72px;
+  right: var(--pad);
+  left: var(--pad);
+  z-index: 45;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--glass-strong);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(26px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dh2-mobile-menu a {
+  justify-content: flex-start;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.dh2-mobile-menu a:hover {
+  background: var(--glass-soft);
+}
+
+/* ── Right-Edge Watch-Dial Vertical Chapter Index ── */
+.dh2-chapter-rail {
+  position: fixed;
+  right: clamp(14px, 2.4vw, 34px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 32;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  transition: opacity 0.35s var(--ease);
+}
+
+.dh2-rail-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 34px;
+  height: 14px;
+  color: var(--subtle);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dh2-rail-label {
+  position: absolute;
+  right: 42px;
+  top: 50%;
+  opacity: 0;
+  transform: translate(6px, -50%);
+  pointer-events: none;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(6, 11, 24, 0.9);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(14px);
+  transition:
+    opacity 0.22s var(--ease),
+    transform 0.22s var(--ease),
+    color 0.22s var(--ease);
+  white-space: nowrap;
+}
+
+.dh2-rail-item:hover .dh2-rail-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.dh2-rail-item[data-active='true'] {
+  color: var(--gold-bright);
+}
+
+.dh2-rail-tick {
+  width: 14px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: rgba(246, 224, 180, 0.38);
+  transition:
+    width 0.32s var(--ease),
+    background-color 0.28s var(--ease);
+}
+
+.dh2-rail-item[data-active='true'] .dh2-rail-tick {
+  width: 30px;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(246, 196, 98, 0.75);
+}
+
+/* ── Bottom Utility Dock: Atmosphere Lighting, Free 360°, Audio, Pause ── */
+.dh2-utility-dock {
+  position: fixed;
+  bottom: 20px;
+  left: var(--pad);
+  z-index: 38;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dh2-pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+
+.dh2-atmo-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--muted);
+}
+
+.dh2-atmo-btn[data-active='true'] {
+  background: rgba(246, 196, 98, 0.2);
+  color: var(--gold-bright);
+  box-shadow: inset 0 0 0 1px rgba(246, 196, 98, 0.45);
+}
+
+.dh2-dock-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+
+.dh2-dock-btn[data-active='true'] {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-color: var(--gold);
+}
+
+.dh2-dock-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(20px) saturate(140%);
+  color: var(--ink);
+}
+
+/* ── Live Feedback Toast ── */
+.dh2-toast {
+  position: fixed;
+  bottom: 24px;
+  right: var(--pad);
+  z-index: 44;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--gold-bright);
+  background: var(--glass-strong);
+  border: 1px solid var(--hairline-strong);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.28s var(--ease),
+    transform 0.32s var(--ease);
+}
+
+.dh2-toast[data-open='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Main Story Overlay Container ── */
+.dh2-main {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 0.42s var(--ease);
+}
+
+.gm-dh2[data-explore='true'] .dh2-main,
+.gm-dh2[data-explore='true'] .dh2-chapter-rail {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gm-dh2[data-explore='true'] {
+  overflow-y: hidden;
+}
+
+.dh2-explore-banner {
+  position: fixed;
+  bottom: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 36;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--hairline-strong);
+  backdrop-filter: blur(18px);
+  font-size: 12.5px;
+  color: var(--gold-bright);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s var(--ease);
+}
+
+.gm-dh2[data-explore='true'] .dh2-explore-banner {
+  opacity: 1;
+}
+
+/* ── Individual Acts ── */
+.dh2-act {
+  min-height: 100dvh;
+  padding: 84px var(--pad) 82px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Act 0: Editorial Left Masthead + Colossal Right-Framed 3D Orrery! */
+.dh2-act-hero {
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  padding-top: 96px;
+  padding-bottom: 92px;
+}
+
+.dh2-act-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 8, 22, 0.72) 0%,
+    rgba(4, 8, 22, 0.44) 36%,
+    rgba(4, 8, 22, 0) 62%
+  );
+}
+
+.dh2-hero-stack {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  pointer-events: auto;
+}
+
+.dh2-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 640;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  background: rgba(246, 196, 98, 0.1);
+  border: 1px solid rgba(246, 196, 98, 0.34);
+  backdrop-filter: blur(12px);
+}
+
+.dh2-hero-title {
+  font-size: clamp(36px, 5.4vw, 68px);
+  line-height: 1.06;
+  font-weight: 620;
+  letter-spacing: -0.032em;
+  color: var(--ink);
+  text-shadow: 0 6px 32px rgba(3, 6, 18, 0.72);
+}
+
+.dh2-hero-title em {
+  font-family: LandingLora, Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold-bright);
+  letter-spacing: -0.015em;
+}
+
+.dh2-hero-sub {
+  max-width: 540px;
+  font-size: clamp(14.5px, 1.25vw, 17px);
+  color: var(--muted);
+  text-shadow: 0 2px 16px rgba(3, 6, 18, 0.85);
+}
+
+.dh2-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.dh2-primary-btn {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 620;
+  color: var(--gold-ink);
+  background: linear-gradient(135deg, #ffd982 0%, #eca83a 100%);
+  box-shadow: 0 12px 30px rgba(242, 175, 56, 0.28);
+}
+
+.dh2-primary-btn:hover {
+  background: linear-gradient(135deg, #ffe7aa 0%, #f5ba52 100%);
+}
+
+.dh2-ghost-btn {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 560;
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(18px);
+}
+
+.dh2-ghost-btn:hover {
+  border-color: var(--hairline-strong);
+  background: rgba(255, 248, 232, 0.1);
+}
+
+.dh2-metrics-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(18px);
+}
+
+.dh2-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.dh2-metric strong {
+  font-size: 16px;
+  font-weight: 660;
+  color: var(--gold-bright);
+  letter-spacing: -0.02em;
+}
+
+.dh2-metric span {
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+/* Acts 1-5 Alternating Asymmetric Floating Glass Panels */
+.dh2-act-left {
+  justify-content: flex-start;
+}
+
+.dh2-act-right {
+  justify-content: flex-end;
+  padding-right: clamp(44px, 7vw, 110px);
+}
+
+.dh2-panel {
+  width: min(100%, 424px);
+  padding: clamp(18px, 2vw, 24px);
+  border-radius: 26px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(24px) saturate(145%);
+  box-shadow:
+    0 24px 64px rgba(2, 5, 16, 0.5),
+    inset 0 1px 0 rgba(255, 244, 214, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  pointer-events: auto;
+}
+
+.dh2-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dh2-act-code {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.dh2-panel-title {
+  font-size: clamp(26px, 2.7vw, 36px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+}
+
+.dh2-panel-title em {
+  display: block;
+  font-family: LandingLora, Georgia, serif;
+  font-style: italic;
+  font-weight: 480;
+  color: var(--gold-bright);
+  letter-spacing: -0.012em;
+}
+
+.dh2-panel-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.58;
+}
+
+/* Interactive Controls inside Glass Panels */
+.dh2-mood-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.dh2-mood-btn {
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 4px;
+  border-radius: 14px;
+  background: var(--glass-soft);
+  border: 1px solid transparent;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.dh2-mood-btn img {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+}
+
+.dh2-mood-btn[data-active='true'] {
+  background: rgba(246, 196, 98, 0.16);
+  border-color: var(--hairline-strong);
+  color: var(--gold-bright);
+}
+
+.dh2-input-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(4, 8, 20, 0.56);
+  border: 1px solid rgba(238, 198, 118, 0.22);
+}
+
+.dh2-input-box textarea {
+  width: 100%;
+  resize: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  outline: none;
+}
+
+.dh2-input-box textarea::placeholder {
+  color: var(--subtle);
+}
+
+.dh2-input-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+
+.dh2-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dh2-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: var(--muted);
+  background: var(--glass-soft);
+  border: 1px solid rgba(238, 198, 118, 0.18);
+}
+
+.dh2-chip:hover {
+  color: var(--gold-bright);
+  border-color: var(--hairline-strong);
+}
+
+.dh2-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.dh2-quote-card {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(4, 8, 20, 0.52);
+  border: 1px solid rgba(238, 198, 118, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dh2-quote-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.dh2-quote-card blockquote {
+  font-family: LandingLora, Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.dh2-seg-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(4, 8, 20, 0.52);
+  border: 1px solid rgba(238, 198, 118, 0.2);
+}
+
+.dh2-seg-row-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.dh2-seg-btn {
+  padding: 8px 6px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.dh2-seg-btn[data-active='true'] {
+  background: rgba(246, 196, 98, 0.22);
+  color: var(--gold-bright);
+  box-shadow: inset 0 0 0 1px rgba(246, 196, 98, 0.45);
+}
+
+.dh2-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex: none;
+}
+
+.dh2-dot-sunflower {
+  background: #f7b93c;
+}
+
+.dh2-dot-daisy {
+  background: #7fd6ff;
+}
+
+.dh2-dot-tulip {
+  background: #f28ca6;
+}
+
+.dh2-swatch-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dh2-swatch-honey {
+  background: #f5b841;
+}
+
+.dh2-swatch-sage {
+  background: #62c28e;
+}
+
+.dh2-swatch-night {
+  background: #1d3a6b;
+}
+
+.dh2-hint-line {
+  font-size: 12.5px;
+  color: var(--subtle);
+}
+
+.dh2-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dh2-step-btn {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--glass-soft);
+  border: 1px solid transparent;
+  gap: 12px;
+}
+
+.dh2-step-btn[data-active='true'] {
+  background: rgba(246, 196, 98, 0.14);
+  border-color: var(--hairline-strong);
+}
+
+.dh2-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  font-family: LandingLora, Georgia, serif;
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--gold-bright);
+  border: 1px solid rgba(246, 196, 98, 0.36);
+}
+
+.dh2-step-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dh2-step-copy strong {
+  font-size: 13.5px;
+  font-weight: 590;
+  color: var(--ink);
+}
+
+.dh2-step-copy span {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ── FAQ & Footer Obsidian Curtain ── */
+.dh2-curtain {
+  position: relative;
+  z-index: 15;
+  padding: 110px var(--pad) 72px;
+  background: linear-gradient(180deg, rgba(6, 10, 22, 0) 0%, rgba(6, 10, 22, 0.92) 18%, #060a16 42%);
+  pointer-events: auto;
+}
+
+.dh2-faq-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.dh2-faq-head {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.dh2-faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline);
+}
+
+.dh2-faq-item {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.dh2-faq-item summary {
+  width: 100%;
+  justify-content: space-between;
+  padding: 20px 6px;
+  font-size: 16px;
+  font-weight: 560;
+  color: var(--ink);
+  list-style: none;
+}
+
+.dh2-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.dh2-faq-item p {
+  padding: 0 6px 20px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.dh2-faq-item[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.dh2-footer {
+  max-width: 1200px;
+  margin: 64px auto 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+.dh2-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.dh2-footer-links a:hover {
+  color: var(--gold-bright);
+}
+
+/* ── App Preview Modal (Zero Zoom-In/Out Bounce!) ── */
+.dh2-dialog {
+  margin: auto;
+  width: min(92vw, 960px);
+  padding: 0;
+  border-radius: 26px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(8, 13, 28, 0.94);
+  color: var(--ink);
+  backdrop-filter: blur(28px);
+  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  transition: opacity 0.28s var(--ease);
+}
+
+.dh2-dialog[open] {
+  opacity: 1;
+}
+
+.dh2-dialog::backdrop {
+  background: rgba(3, 6, 16, 0.74);
+  backdrop-filter: blur(8px);
+}
+
+.dh2-dialog-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dh2-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dh2-dialog-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dh2-dialog-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--glass-soft);
+  border: 1px solid var(--hairline);
+}
+
+.dh2-dialog-stage {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 16px;
+}
+
+.dh2-phone-frame {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(3, 6, 16, 0.7);
+  border: 1px solid var(--hairline);
+}
+
+.dh2-phone-frame img {
+  width: auto;
+  max-height: 58dvh;
+  max-width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.dh2-tour-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dh2-tour-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--glass-soft);
+  border: 1px solid transparent;
+}
+
+.dh2-tour-pill[data-active='true'] {
+  color: var(--gold-bright);
+  border-color: var(--hairline-strong);
+  background: rgba(246, 196, 98, 0.16);
+}
+
+/* ── Mobile Responsive Layout ── */
+@media (max-width: 900px) {
+  .dh2-nav {
+    display: none;
+  }
+  .dh2-menu-btn {
+    display: inline-flex;
+  }
+  .dh2-chapter-rail {
+    display: none;
+  }
+  .dh2-act {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 88px 16px 104px;
+  }
+  .dh2-act-hero::before {
+    background: linear-gradient(
+      0deg,
+      rgba(4, 8, 22, 0.85) 0%,
+      rgba(4, 8, 22, 0.45) 48%,
+      rgba(4, 8, 22, 0) 76%
+    );
+  }
+  .dh2-act-right {
+    justify-content: center;
+    padding-right: 16px;
+  }
+  .dh2-panel {
+    width: 100%;
+    max-width: 460px;
+    padding: 20px;
+    gap: 13px;
+  }
+  .dh2-utility-dock {
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    justify-content: space-between;
+  }
+  .dh2-atmo-btn {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+  .dh2-toast {
+    bottom: 66px;
+    right: 16px;
+    left: 16px;
+    text-align: center;
+  }
+  .dh2-metrics-strip {
+    gap: 14px;
+    padding: 8px 16px;
+  }
+  .dh2-dialog-stage {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 8px;
+  }
+}

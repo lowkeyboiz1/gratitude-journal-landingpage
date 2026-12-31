@@ -11,7 +11,7 @@ import {
   ChevronDown,
   ChevronRight,
   Download,
-  FlipHorizontal2,
+  Droplets,
   Flower2,
   HandHeart,
   Heart,
@@ -25,11 +25,13 @@ import {
   RotateCw,
   Shuffle,
   Smartphone,
+  Sprout,
   Star,
   Volume2,
   VolumeX,
   X
 } from 'lucide-react'
+import type { CSSProperties } from 'react'
 import basketImg from '../../assets/basket.webp'
 import starImg from '../../assets/star.webp'
 import { moods, questions, screens, type Screen } from '../content'
@@ -37,18 +39,30 @@ import '../fonts.css'
 import { GardenAudio } from './audio'
 import {
   BRAND_LABEL,
+  CARD_SIDE,
+  CARD_SIDE_OPTIONS,
   CHAPTER_ID,
   CHAPTER_STOPS,
+  CHAPTER_STOP_MAP,
+  FAQ_SECTION_ID,
+  FOOTER_LINKS,
+  GARDEN_SPECIES,
+  GARDEN_SPECIES_OPTIONS,
+  GARDEN_TIERS,
   HERO_PILLARS,
   MAX_DRAFT_LENGTH,
   MEMORY_CARDS,
+  MOOD_AMBIENT_TINT,
   PRAYER_FLOW_STEPS,
   PREVIEW_TOUR,
+  QUICK_GRATITUDE_CHIPS,
   RIBBON_THEME,
   RIBBON_THEMES,
   STAGE_STATUS,
   TOAST_KIND,
   TOAST_MESSAGE_MAP,
+  type CardSide,
+  type GardenSpecies,
   type RibbonTheme,
   type ToastKind
 } from './constants'
@@ -60,6 +74,12 @@ const SWATCH_CLASS_MAP: Record<RibbonTheme, string> = {
   [RIBBON_THEME.HONEY]: 'dh-swatch-dot dh-swatch-honey',
   [RIBBON_THEME.SAGE]: 'dh-swatch-dot dh-swatch-sage',
   [RIBBON_THEME.NIGHT]: 'dh-swatch-dot dh-swatch-night'
+}
+
+const SPECIES_DOT_CLASS_MAP: Record<GardenSpecies, string> = {
+  [GARDEN_SPECIES.SUNFLOWER]: 'dh-species-dot dh-species-dot-sunflower',
+  [GARDEN_SPECIES.DAISY]: 'dh-species-dot dh-species-dot-daisy',
+  [GARDEN_SPECIES.TULIP]: 'dh-species-dot dh-species-dot-tulip'
 }
 
 const Brand = () => (
@@ -150,10 +170,15 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
   const [moodIndex, setMoodIndex] = useState(1)
   const [draft, setDraft] = useState('')
   const [memoryIndex, setMemoryIndex] = useState(0)
+  const [gardenTier, setGardenTier] = useState(1)
+  const [gardenSpecies, setGardenSpecies] = useState<GardenSpecies>(GARDEN_SPECIES.SUNFLOWER)
+  const [gardenWaterCount, setGardenWaterCount] = useState(3)
+  const [gardenWaterToken, setGardenWaterToken] = useState(0)
   const [prayerStep, setPrayerStep] = useState(2)
   const [prayerCount, setPrayerCount] = useState(1)
+  const [prayerHaloTick, setPrayerHaloTick] = useState(0)
   const [ribbonTheme, setRibbonTheme] = useState<RibbonTheme>(RIBBON_THEME.HONEY)
-  const [cardFlipped, setCardFlipped] = useState(false)
+  const [cardSide, setCardSide] = useState<CardSide>(CARD_SIDE.MESSAGE)
   const [dropToken, setDropToken] = useState(0)
   const [prayerToken, setPrayerToken] = useState(0)
   const [drawToken, setDrawToken] = useState(0)
@@ -162,11 +187,32 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
   const [toast, setToast] = useState<ToastKind | null>(null)
   const [previewScreen, setPreviewScreen] = useState<Screen | null>(null)
 
+  const rootRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const draftInputRef = useRef<HTMLTextAreaElement>(null)
   const audioRef = useRef<GardenAudio | null>(null)
   const toastTimerRef = useRef<number | undefined>(undefined)
+
+  const handleAnchorClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]')
+    if (!target) return
+    const hash = target.getAttribute('href')
+    if (!hash || hash === '#') return
+    const root = rootRef.current
+    const dest = root?.querySelector<HTMLElement>(hash)
+    if (!root || !dest) return
+    e.preventDefault()
+    setMenuOpen(false)
+    const isMobile = window.matchMedia('(max-width: 820px)').matches
+    const stageEl = root.querySelector<HTMLElement>('.dh-stage')
+    const offset = isMobile && hash !== `#${CHAPTER_ID.BASKET}` && hash !== `#${FAQ_SECTION_ID}` ? (stageEl?.offsetHeight ?? 0) : 0
+    const rootTop = root.getBoundingClientRect().top
+    const top = hash === `#${CHAPTER_ID.BASKET}` ? 0 : Math.max(0, dest.getBoundingClientRect().top - rootTop + root.scrollTop - offset)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    root.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' })
+    if (window.location.hash !== hash) window.history.replaceState(null, '', hash)
+  }
 
   useEffect(() => {
     const audio = new GardenAudio()
@@ -191,8 +237,16 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
 
   const currentStop = CHAPTER_STOPS[activeStop] ?? CHAPTER_STOPS[0]
   const currentMood = moods[moodIndex]
+  const currentMoodTint = MOOD_AMBIENT_TINT[moodIndex] ?? MOOD_AMBIENT_TINT[1]
   const currentMemory = MEMORY_CARDS[memoryIndex]
+  const currentGardenTier = GARDEN_TIERS[gardenTier] ?? GARDEN_TIERS[1]
+  const currentGardenSpecies =
+    GARDEN_SPECIES_OPTIONS.find((item) => item.id === gardenSpecies) ?? GARDEN_SPECIES_OPTIONS[0]
   const currentPrayer = PRAYER_FLOW_STEPS[prayerStep]
+  const cardFlipped = cardSide === CARD_SIDE.COVER
+  const rootStyle = { '--mood-tint': currentMoodTint } as CSSProperties
+  const segStyle = { '--seg-index': gardenTier } as CSSProperties
+  const sideStyle = { '--side-index': cardFlipped ? 1 : 0 } as CSSProperties
   const trimmedDraft = draft.trim()
   const message = trimmedDraft || currentMood.note
   const activeMemoryQuote = memoryIndex === 0 && trimmedDraft ? trimmedDraft : currentMemory.sampleQuote
@@ -246,12 +300,27 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
   const handlePrayOnce = () => {
     setPrayerCount((prev) => prev + 1)
     setPrayerToken((prev) => prev + 1)
+    setPrayerHaloTick((prev) => prev + 1)
     audioRef.current?.playPrayerChord()
     showToast(TOAST_KIND.PRAYER_SENT)
   }
 
+  const handleWaterGarden = () => {
+    setGardenWaterCount((prev) => prev + 1)
+    setGardenWaterToken((prev) => prev + 1)
+    playChime()
+    showToast(TOAST_KIND.GARDEN_WATERED)
+  }
+
   const handleFlipCard = () => {
-    setCardFlipped((prev) => !prev)
+    setCardSide((prev) => (prev === CARD_SIDE.MESSAGE ? CARD_SIDE.COVER : CARD_SIDE.MESSAGE))
+  }
+
+  const handleQuickPrompt = (phrase: string) => {
+    setDraft(phrase)
+    setDropToken((prev) => prev + 1)
+    audioRef.current?.playDropChord()
+    showToast(TOAST_KIND.NOTE_DROPPED)
   }
 
   const focusDraft = () => {
@@ -272,8 +341,25 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
     }
   }
 
+  const heroMeta = CHAPTER_STOP_MAP[CHAPTER_ID.BASKET]
+  const gratMeta = CHAPTER_STOP_MAP[CHAPTER_ID.GRATITUDE]
+  const memMeta = CHAPTER_STOP_MAP[CHAPTER_ID.MEMORIES]
+  const gardenMeta = CHAPTER_STOP_MAP[CHAPTER_ID.GARDEN]
+  const prayMeta = CHAPTER_STOP_MAP[CHAPTER_ID.PRAY]
+  const keepMeta = CHAPTER_STOP_MAP[CHAPTER_ID.KEEP]
+
   return (
-    <div className='gm-helium' data-stop='0' data-helium={STAGE_STATUS.IDLE}>
+    <div
+      ref={rootRef}
+      className='gm-helium'
+      data-stop='0'
+      data-faq='false'
+      data-helium={STAGE_STATUS.IDLE}
+      style={rootStyle}
+      onClick={handleAnchorClick}
+    >
+      <div className='dh-top-ribbon' aria-hidden='true' />
+
       <div className='dh-story' data-night='false'>
         <header
           onBlur={(e) => {
@@ -294,7 +380,7 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
                   {label}
                 </a>
               ))}
-              <a href='#dh-faq'>Hỏi đáp</a>
+              <a href={`#${FAQ_SECTION_ID}`}>Hỏi đáp</a>
             </nav>
             <a className='dh-launch' href={home}>
               Mở ứng dụng <ArrowUpRight />
@@ -323,6 +409,9 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
             prayerScreen={currentPrayer.screen}
             ribbonTheme={ribbonTheme}
             cardFlipped={cardFlipped}
+            gardenTier={gardenTier}
+            gardenSpecies={gardenSpecies}
+            gardenWaterToken={gardenWaterToken}
             dropToken={dropToken}
             prayerToken={prayerToken}
             drawToken={drawToken}
@@ -333,65 +422,65 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
             cycleMemory={cycleMemory}
             flipCard={handleFlipCard}
             focusDraft={focusDraft}
+            onWaterGarden={handleWaterGarden}
             onTapChime={playChime}
             onStopChange={setActiveStop}
           />
-          <aside className='dh-wrap dh-tools'>
-            <a href={`#${CHAPTER_ID.GRATITUDE}`} className='dh-scroll'>
-              <span className='dh-round'>
-                <ArrowDown />
-              </span>
-              Cuộn để khám phá
-            </a>
-
-            <div className='dh-track' role='navigation' aria-label='Các chặng câu chuyện'>
-              <span className='dh-track-label'>
-                <b>{currentStop.code}</b>
-                {currentStop.label}
-              </span>
-              <div className='dh-liquid-rail' aria-hidden='true'>
-                <span className='dh-liquid-fill' />
-              </div>
-              <div className='dh-track-dots'>
-                {CHAPTER_STOPS.map(({ id, label }, index) => (
-                  <a
-                    key={id}
-                    href={`#${id}`}
-                    aria-label={label}
-                    title={label}
-                    aria-current={index === activeStop ? 'step' : 'false'}
-                  >
-                    <i />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className='dh-controls-right'>
-              <div className='dh-hint'>
-                <MoveHorizontal /> Kéo để xoay
-              </div>
-              <button
-                type='button'
-                className='dh-round'
-                aria-label={soundLabel}
-                title={soundLabel}
-                onClick={toggleSound}
-              >
-                {soundOn ? <Volume2 /> : <VolumeX />}
-              </button>
-              <button
-                type='button'
-                className='dh-round'
-                aria-label={pauseLabel}
-                title={pauseLabel}
-                onClick={() => setPaused((prev) => !prev)}
-              >
-                {paused ? <Play /> : <Pause />}
-              </button>
-            </div>
-          </aside>
+          <div className='dh-horizon-mist' aria-hidden='true' />
         </div>
+
+        <aside className='dh-tools' aria-label='Thanh điều khiển câu chuyện'>
+          <a href={`#${CHAPTER_ID.GRATITUDE}`} className='dh-scroll'>
+            <span className='dh-round'>
+              <ArrowDown />
+            </span>
+            Cuộn để khám phá
+          </a>
+
+          <div className='dh-track' role='navigation' aria-label='Các chặng câu chuyện'>
+            <span className='dh-track-label'>{currentStop.label}</span>
+            <div className='dh-liquid-rail' aria-hidden='true'>
+              <span className='dh-liquid-fill' />
+            </div>
+            <div className='dh-track-dots'>
+              {CHAPTER_STOPS.map(({ id, label }, index) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-label={label}
+                  title={label}
+                  aria-current={index === activeStop ? 'step' : 'false'}
+                >
+                  <i />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className='dh-controls-right'>
+            <div className='dh-hint'>
+              <MoveHorizontal /> Kéo để xoay
+            </div>
+            <button
+              type='button'
+              className='dh-round'
+              aria-label={soundLabel}
+              title={soundLabel}
+              onClick={toggleSound}
+            >
+              {soundOn ? <Volume2 /> : <VolumeX />}
+            </button>
+            <button
+              type='button'
+              className='dh-round'
+              aria-label={pauseLabel}
+              title={pauseLabel}
+              onClick={() => setPaused((prev) => !prev)}
+            >
+              {paused ? <Play /> : <Pause />}
+            </button>
+          </div>
+        </aside>
 
         {toast && (
           <div className='dh-toast' role='status' aria-live='polite'>
@@ -405,7 +494,7 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
             <div className='dh-wrap'>
               <div className='dh-copy'>
                 <div className='dh-tag'>
-                  <Star /> Nhật kí cảm tạ &amp; cầu nguyện
+                  <Star /> {heroMeta.eyebrow}
                 </div>
                 <h1>
                   Gom điều nhỏ,
@@ -447,7 +536,7 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
             <div className='dh-wrap'>
               <div className='dh-copy'>
                 <div className='dh-tag'>
-                  <Heart /> 01 · Giỏ cảm tạ
+                  <Heart /> {gratMeta.eyebrow}
                 </div>
                 <h2>
                   Hôm nay bạn <em>thế nào?</em>
@@ -496,6 +585,13 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
                     <DraftRing count={draft.length} />
                   </div>
                 </div>
+                <div className='dh-chips' role='group' aria-label='Gợi ý nhanh'>
+                  {QUICK_GRATITUDE_CHIPS.map((phrase) => (
+                    <button key={phrase} type='button' className='dh-chip' onClick={() => handleQuickPrompt(phrase)}>
+                      {phrase}
+                    </button>
+                  ))}
+                </div>
                 <small id='dh-draft-info' className='dh-note-hint'>
                   Bản nháp chỉ nằm trong trang này và sẽ theo bạn vào chiếc giỏ ở các chặng sau.
                 </small>
@@ -515,12 +611,12 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
             <div className='dh-wrap'>
               <div className='dh-copy'>
                 <div className='dh-tag'>
-                  <Flower2 /> 02 · Giỏ ký ức
+                  <Flower2 /> {memMeta.eyebrow}
                 </div>
                 <h2>
                   Mở giỏ, <em>gặp lại ngày cũ.</em>
                 </h2>
-                <div className='dh-memory-quote'>
+                <div className='dh-memory-quote' key={`${memoryIndex}-${activeMemoryDate}`}>
                   <small>{activeMemoryDate}</small>
                   <blockquote>“{activeMemoryQuote}”</blockquote>
                 </div>
@@ -552,11 +648,94 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
             </div>
           </section>
 
+          <section id={CHAPTER_ID.GARDEN}>
+            <div className='dh-wrap'>
+              <div className='dh-copy'>
+                <div className='dh-tag'>
+                  <Sprout /> {gardenMeta.eyebrow}
+                </div>
+                <h2>
+                  Gieo lời biết ơn,
+                  <br />
+                  <em>vườn mây nở hoa.</em>
+                </h2>
+                <p>
+                  Mỗi dòng nhật ký trở thành một giọt nước ấm áp tưới cho ba tầng mây. Chọn tầng, đổi giống hoa và chạm
+                  để tưới ngay trên màn hình.
+                </p>
+
+                <div className='dh-garden-card'>
+                  <div className='dh-segmented' role='group' aria-label='Chọn tầng mây' style={segStyle}>
+                    <span className='dh-segmented-thumb' aria-hidden='true' />
+                    {GARDEN_TIERS.map((tier) => (
+                      <button
+                        key={tier.index}
+                        type='button'
+                        aria-pressed={gardenTier === tier.index}
+                        onClick={() => {
+                          if (gardenTier !== tier.index) {
+                            setGardenTier(tier.index)
+                            playChime()
+                          }
+                        }}
+                      >
+                        {tier.label}
+                      </button>
+                    ))}
+                  </div>
+                  <small className='dh-garden-sub'>{currentGardenTier.subtitle}</small>
+
+                  <div className='dh-species-grid' role='group' aria-label='Chọn giống hoa'>
+                    {GARDEN_SPECIES_OPTIONS.map((item) => (
+                      <button
+                        key={item.id}
+                        type='button'
+                        aria-pressed={gardenSpecies === item.id}
+                        onClick={() => {
+                          if (gardenSpecies !== item.id) {
+                            setGardenSpecies(item.id)
+                            playChime()
+                          }
+                        }}
+                      >
+                        <strong>
+                          <span className={SPECIES_DOT_CLASS_MAP[item.id]} aria-hidden='true' />
+                          {item.label}
+                        </strong>
+                        <span>
+                          {item.potLabel} · {item.timeLabel}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className='dh-garden-status'>
+                    <span>
+                      <strong>{gardenWaterCount}</strong> giọt nước đã tưới · {currentGardenSpecies.label}
+                    </span>
+                    <button type='button' className='dh-water-btn' onClick={handleWaterGarden}>
+                      <Droplets /> Tưới nước
+                    </button>
+                  </div>
+                </div>
+
+                <div className='dh-actions'>
+                  <a className='dh-primary' href={`#${CHAPTER_ID.PRAY}`}>
+                    Qua vườn đêm <ArrowRight />
+                  </a>
+                  <a className='dh-link' href={home}>
+                    Mở {BRAND_LABEL} <ArrowUpRight />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section id={CHAPTER_ID.PRAY}>
             <div className='dh-wrap'>
               <div className='dh-copy'>
                 <div className='dh-tag'>
-                  <HandHeart /> 03 · Giỏ cầu nguyện
+                  <HandHeart /> {prayMeta.eyebrow}
                 </div>
                 <h2>
                   Từ lời cầu nguyện <em>đến lời cảm tạ.</em>
@@ -577,7 +756,7 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
                           playChime()
                         }}
                       >
-                        <b>0{index + 1}</b>
+                        <i className='dh-step-dot' aria-hidden='true' />
                         <span>
                           {item.title}
                           {prayerStep === index && <small>{item.detail}</small>}
@@ -593,6 +772,7 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
                     <span>Nhấn để thả thêm đôi sao sáng bay lên vườn đêm</span>
                   </div>
                   <button type='button' className='dh-pray-plus' onClick={handlePrayOnce}>
+                    {prayerHaloTick > 0 && <span key={prayerHaloTick} className='dh-pray-halo' aria-hidden='true' />}
                     <Plus /> Cầu nguyện
                   </button>
                 </div>
@@ -612,7 +792,7 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
             <div className='dh-wrap'>
               <div className='dh-copy'>
                 <div className='dh-tag'>
-                  <Star /> 04 · Lưu giữ cho mình
+                  <Star /> {keepMeta.eyebrow}
                 </div>
                 <h2>
                   Một chiếc giỏ nhỏ
@@ -645,9 +825,24 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
                       {item.label}
                     </button>
                   ))}
-                  <button type='button' className='dh-link' onClick={handleFlipCard}>
-                    <FlipHorizontal2 /> {cardFlipped ? 'Xem lời nhắn' : 'Lật thẻ'}
-                  </button>
+                  <div className='dh-side-toggle' role='group' aria-label='Chọn mặt thẻ' style={sideStyle}>
+                    <span className='dh-side-thumb' aria-hidden='true' />
+                    {CARD_SIDE_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type='button'
+                        aria-pressed={cardSide === opt.id}
+                        onClick={() => {
+                          if (cardSide !== opt.id) {
+                            setCardSide(opt.id)
+                            playChime()
+                          }
+                        }}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
                 <div className='dh-actions'>
                   <button type='button' className='dh-primary' onClick={handleSaveKeepsake} disabled={saving}>
@@ -667,37 +862,40 @@ const HeliumBasket = ({ home, original }: HeliumBasketProps) => {
         </main>
       </div>
 
-      <section id='dh-faq' className='dh-wrap dh-faq'>
-        <div>
-          <div className='dh-tag'>
-            <MailOpen /> Hỏi đáp
+      <div className='dh-faq-band'>
+        <section id={FAQ_SECTION_ID} className='dh-wrap dh-faq'>
+          <div>
+            <div className='dh-tag'>
+              <MailOpen /> Hỏi đáp
+            </div>
+            <h2>
+              Trước khi <em>bắt đầu.</em>
+            </h2>
           </div>
-          <h2>
-            Trước khi <em>bắt đầu.</em>
-          </h2>
-        </div>
-        <div>
-          {questions.map(([q, a]) => (
-            <details key={q}>
-              <summary>
-                {q}
-                <ChevronDown />
-              </summary>
-              <p>{a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+          <div>
+            {questions.map(([q, a]) => (
+              <details key={q}>
+                <summary>
+                  <span>{q}</span>
+                  <ChevronDown />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
-      <footer className='dh-wrap'>
-        <Brand />
-        <a href={original}>Bản gốc</a>
-        <a href='/A'>Bản A</a>
-        <a href='/B'>Bản B</a>
-        <a href='/C'>Bản C</a>
-        <a href={privacyHref}>Quyền riêng tư</a>
-        <a href={deletionHref}>Xóa tài khoản</a>
-      </footer>
+        <footer className='dh-wrap'>
+          <Brand />
+          {FOOTER_LINKS.map((item) => (
+            <a key={item.label} href={item.href ?? original}>
+              {item.label}
+            </a>
+          ))}
+          <a href={privacyHref}>Quyền riêng tư</a>
+          <a href={deletionHref}>Xóa tài khoản</a>
+        </footer>
+      </div>
 
       <dialog
         ref={dialogRef}

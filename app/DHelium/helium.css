@@ -1,6 +1,6 @@
 .gm-helium {
   --ink: #22160e;
-  --body: #624a36;
+  --body: #5e4734;
   --honey: #935012;
   --gold: #f5b63c;
   --gold-deep: #d99114;
@@ -8,23 +8,28 @@
   --surface: #fffdfa;
   --raised: #fbf0dd;
   --line: #ead9c3;
-  --glass-bg: rgba(255, 253, 248, 0.72);
-  --glass-border: rgba(235, 215, 186, 0.85);
+  --glass-bg: rgba(255, 253, 248, 0.74);
+  --glass-border: rgba(235, 215, 186, 0.86);
   --night-bg: #071326;
-  --night-glass: rgba(12, 26, 52, 0.68);
-  --night-border: rgba(255, 224, 152, 0.26);
+  --night-glass: rgba(12, 26, 52, 0.7);
+  --night-border: rgba(255, 224, 152, 0.28);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --head: clamp(72px, 10svh, 92px);
-  --pad: clamp(32px, 6.8vw, 130px);
+  --head: clamp(70px, 9.6svh, 88px);
+  --pad: clamp(32px, 6.8vw, 128px);
   --stage-height: 100dvh;
   --progress: 0;
+  --night: 0;
+  --dock-opacity: 1;
+  --horizon-fade: 0;
+  --mood-tint: #5fa382;
 
   width: 100%;
   height: 100dvh;
-  overflow: auto;
-  scroll-behavior: smooth;
+  overflow-x: clip;
+  overflow-y: auto;
   scrollbar-width: none;
   overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
   background: var(--paper);
   color-scheme: light;
   color: var(--ink);
@@ -33,6 +38,10 @@
     system-ui,
     sans-serif;
   -webkit-font-smoothing: antialiased;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 
   & *,
   & *::before,
@@ -57,12 +66,12 @@
     font-weight: 560;
     line-height: 1.35;
     transition:
-      color 0.25s,
-      background-color 0.25s,
-      border-color 0.25s,
-      box-shadow 0.3s,
-      opacity 0.22s,
-      translate 0.38s var(--ease);
+      color 0.26s var(--ease),
+      background-color 0.26s var(--ease),
+      border-color 0.26s var(--ease),
+      box-shadow 0.3s var(--ease),
+      opacity 0.22s var(--ease),
+      transform 0.32s var(--ease);
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -80,14 +89,30 @@
   }
 
   & svg {
-    width: 1.16em;
-    height: 1.16em;
+    width: 1.14em;
+    height: 1.14em;
     stroke-width: 1.85;
     flex: none;
   }
 
+  /* Hairline top scroll progress ribbon */
+  & .dh-top-ribbon {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 60;
+    pointer-events: none;
+    transform-origin: left center;
+    transform: scaleX(var(--progress));
+    background: linear-gradient(90deg, #f5b73b 0%, #f09c8a 34%, #5ab4eb 62%, #ffd774 82%, #e8a855 100%);
+    opacity: 0.94;
+  }
+
   & .dh-wrap {
     width: min(calc(100% - var(--pad) * 2), 1380px);
+    max-width: 100%;
     margin: auto;
   }
 
@@ -96,16 +121,59 @@
     position: relative;
     overflow: clip;
     background: var(--paper);
+
+    /* Crisp light theme tokens by default; seamless smooth switch via [data-night='true'] (HMR-safe & zero muddy midpoint!) */
+    --ui-ink: #22160e;
+    --ui-muted: #5e4734;
+    --ui-accent: #d99114;
+    --ui-accent-text: #935012;
+    --ui-glass: rgba(255, 253, 248, 0.84);
+    --ui-glass-strong: rgba(255, 253, 248, 0.94);
+    --ui-border: rgba(226, 200, 162, 0.86);
+    --ui-shadow: rgba(84, 52, 18, 0.14);
+    --ui-rail: rgba(148, 83, 21, 0.2);
+    --ui-dot: rgba(148, 83, 21, 0.3);
+    --ui-panel-bg: rgba(255, 253, 248, 0.88);
+    --ui-panel-border: var(--line);
+    --ui-counter-bg: rgba(255, 253, 248, 0.9);
+    --ui-step-line: rgba(148, 83, 21, 0.2);
+    --ui-step-badge-bg: var(--raised);
+    --ui-step-badge-border: var(--line);
+    --ui-tag-bg: rgba(251, 240, 221, 0.88);
+    --ui-tag-border: var(--line);
   }
 
-  /* Sleek floating frosted-glass header */
+  & .dh-story[data-night='true'] {
+    --ui-ink: #fff8eb;
+    --ui-muted: #dde5f5;
+    --ui-accent: #ffd774;
+    --ui-accent-text: #ffd774;
+    --ui-glass: rgba(12, 26, 52, 0.72);
+    --ui-glass-strong: rgba(12, 26, 52, 0.82);
+    --ui-border: rgba(255, 224, 152, 0.32);
+    --ui-shadow: rgba(4, 10, 26, 0.44);
+    --ui-rail: rgba(255, 255, 255, 0.22);
+    --ui-dot: rgba(255, 255, 255, 0.32);
+    --ui-panel-bg: rgba(12, 26, 52, 0.72);
+    --ui-panel-border: rgba(255, 224, 152, 0.26);
+    --ui-counter-bg: rgba(16, 33, 64, 0.74);
+    --ui-step-line: rgba(255, 215, 116, 0.26);
+    --ui-step-badge-bg: rgba(255, 215, 116, 0.14);
+    --ui-step-badge-border: rgba(255, 215, 116, 0.32);
+    --ui-tag-bg: rgba(255, 215, 116, 0.14);
+    --ui-tag-border: rgba(255, 215, 116, 0.34);
+  }
+
+  /* Seamless floating frosted-glass header with crisp day/night transition */
   & header {
     position: sticky;
     top: 0;
-    z-index: 6;
+    z-index: 12;
     height: var(--head);
     margin-bottom: calc(-1 * var(--head));
     pointer-events: none;
+    color: var(--ui-ink);
+    transition: color 0.36s var(--ease);
   }
 
   & header .dh-wrap,
@@ -127,34 +195,41 @@
 
   & .dh-brand {
     white-space: nowrap;
-    font-size: clamp(20px, 1.7vw, 26px);
+    font-size: clamp(20px, 1.65vw, 25px);
     font-weight: 780;
     letter-spacing: -0.055em;
     gap: 7px;
   }
 
   & .dh-brand img {
-    width: 1.44em;
+    width: 1.4em;
     height: auto;
-    filter: drop-shadow(0 3px 6px rgba(180, 118, 22, 0.16));
+    filter: drop-shadow(0 3px 8px rgba(180, 118, 22, 0.22));
   }
 
   & nav {
     display: flex;
     align-items: center;
-    gap: clamp(14px, 2.2vw, 34px);
+    gap: clamp(14px, 2.2vw, 32px);
     padding: 4px 20px;
     border-radius: 99px;
-    background: var(--glass-bg);
-    backdrop-filter: blur(18px) saturate(1.4);
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 8px 26px -12px rgba(105, 68, 22, 0.14);
+    background: var(--ui-glass);
+    backdrop-filter: blur(12px) saturate(1.32);
+    -webkit-backdrop-filter: blur(12px) saturate(1.32);
+    border: 1px solid var(--ui-border);
+    box-shadow:
+      0 10px 28px -12px var(--ui-shadow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition:
+      background-color 0.36s var(--ease),
+      border-color 0.36s var(--ease),
+      box-shadow 0.36s var(--ease);
   }
 
   & nav a,
   & .dh-link,
   & .dh-launch {
-    font-size: clamp(13.5px, 0.98vw, 15px);
+    font-size: clamp(13.5px, 0.96vw, 15px);
     white-space: nowrap;
   }
 
@@ -162,6 +237,7 @@
     position: relative;
     padding: 9px 2px;
     font-weight: 560;
+    color: var(--ui-ink);
   }
 
   & nav a::after {
@@ -173,29 +249,29 @@
     width: 0;
     height: 2px;
     border-radius: 3px;
-    background: var(--gold-deep);
-    transition: width 0.38s var(--ease);
+    background: var(--ui-accent);
+    transition: width 0.36s var(--ease);
   }
 
   & nav a:is([aria-current='step'], :hover)::after {
-    width: 18px;
+    width: 20px;
   }
 
   & .dh-launch {
     padding: 10px 19px;
     border-radius: 99px;
-    border: 1px solid #d9bf99;
-    background: rgba(255, 253, 248, 0.88);
-    backdrop-filter: blur(14px);
-    color: var(--ink);
-    font-weight: 640;
-    box-shadow: 0 6px 18px -6px rgba(110, 65, 18, 0.12);
+    border: 1px solid var(--ui-border);
+    background: var(--ui-glass-strong);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--ui-ink);
+    font-weight: 650;
+    box-shadow: 0 8px 22px -8px var(--ui-shadow);
   }
 
   & .dh-launch:hover {
-    background: var(--surface);
-    border-color: #c7a069;
-    translate: 0 -1px;
+    transform: translateY(-1.5px);
+    border-color: var(--ui-accent);
   }
 
   & .dh-menu {
@@ -207,6 +283,12 @@
     top: 0;
     height: var(--stage-height);
     pointer-events: none;
+    background: var(--paper);
+    transition: background-color 0.45s var(--ease);
+  }
+
+  & .dh-story[data-night='true'] .dh-stage {
+    background: var(--night-bg);
   }
 
   & .dh-world {
@@ -214,6 +296,21 @@
     inset: 0;
     overflow: hidden;
     background: radial-gradient(ellipse 52% 58% at 72% 48%, #ffeab8 0%, #fff6e0 55%, #fffaf1 100%);
+  }
+
+  /* Soft bottom horizon blend that seamlessly melts the 3D meadow into the cream FAQ band */
+  & .dh-horizon-mist {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: clamp(130px, 24vh, 260px);
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, rgba(255, 250, 241, 0.72), transparent calc((1 - var(--horizon-fade)) * 100%)) 58%,
+      color-mix(in srgb, var(--paper), transparent calc((1 - var(--horizon-fade)) * 100%)) 100%
+    );
   }
 
   & .dh-wait {
@@ -224,10 +321,12 @@
     width: min(34vw, 44vh);
     height: auto;
     filter: drop-shadow(0 18px 34px rgba(130, 82, 24, 0.16));
+    transition: opacity 0.65s var(--ease);
   }
 
   &[data-helium='live'] .dh-wait {
-    display: none;
+    opacity: 0;
+    pointer-events: none;
   }
 
   & canvas {
@@ -246,21 +345,34 @@
     cursor: grabbing;
   }
 
-  /* Bottom liquid progress rail & controls */
+  /* Viewport-pinned floating bottom dock (fades smoothly out entering FAQ, NEVER drags up!) */
   & .dh-tools {
-    position: absolute;
-    z-index: 3;
-    bottom: clamp(20px, 4.2vh, 44px);
+    position: fixed;
+    z-index: 15;
+    bottom: clamp(18px, 3.8vh, 40px);
     left: 0;
     right: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: min(92%, 1480px);
+    margin: auto;
+    pointer-events: none;
+    opacity: var(--dock-opacity);
+    transform: translate3d(0, calc((1 - var(--dock-opacity)) * 22px), 0);
+    transition: opacity 0.2s linear;
   }
 
   & .dh-tools > * {
     pointer-events: auto;
+  }
+
+  &[data-faq='true'] .dh-tools {
+    pointer-events: none;
+  }
+
+  &[data-faq='true'] .dh-tools > * {
+    pointer-events: none;
   }
 
   & .dh-controls-right {
@@ -277,11 +389,13 @@
     padding: 0 14px;
     height: 40px;
     border-radius: 40px;
-    background: var(--glass-bg);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border);
+    background: var(--ui-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--ui-border);
     font-size: 12.5px;
-    color: var(--body);
+    color: var(--ui-muted);
+    box-shadow: 0 8px 22px -10px var(--ui-shadow);
     transition: opacity 0.45s var(--ease);
   }
 
@@ -296,10 +410,12 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: rgba(255, 253, 247, 0.86);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 6px 18px -6px rgba(105, 68, 22, 0.14);
+    background: var(--ui-glass-strong);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-ink);
+    box-shadow: 0 8px 22px -8px var(--ui-shadow);
   }
 
   & .dh-scroll {
@@ -307,12 +423,17 @@
     height: 40px;
     font-size: 13.5px;
     font-weight: 600;
-    background: rgba(255, 253, 247, 0.9);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border);
+    background: var(--ui-glass-strong);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-ink);
     padding: 0 16px 0 4px;
     border-radius: 99px;
-    box-shadow: 0 6px 18px -6px rgba(105, 68, 22, 0.14);
+    box-shadow: 0 8px 22px -8px var(--ui-shadow);
+    transition:
+      opacity 0.36s var(--ease),
+      transform 0.36s var(--ease);
   }
 
   & .dh-scroll .dh-round {
@@ -321,16 +442,24 @@
     border: 0;
     box-shadow: none;
     background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  & .dh-scroll .dh-round svg {
+    animation: dh-gentle-bob 2.2s ease-in-out infinite;
   }
 
   & .dh-scroll:hover,
   & .dh-round:hover {
-    background: var(--surface);
-    translate: 0 -2px;
+    transform: translateY(-2px);
+    border-color: var(--ui-accent);
   }
 
   &[data-stop]:not([data-stop='0']) .dh-scroll {
-    display: none;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
   }
 
   & .dh-track {
@@ -342,53 +471,56 @@
     gap: 12px;
     height: 42px;
     border-radius: 99px;
-    background: rgba(255, 253, 247, 0.88);
-    backdrop-filter: blur(18px) saturate(1.3);
-    border: 1px solid var(--glass-border);
+    background: var(--ui-glass-strong);
+    backdrop-filter: blur(12px) saturate(1.28);
+    -webkit-backdrop-filter: blur(12px) saturate(1.28);
+    border: 1px solid var(--ui-border);
     padding: 0 14px 0 16px;
-    box-shadow: 0 8px 24px -8px rgba(105, 68, 22, 0.16);
+    box-shadow:
+      0 10px 26px -8px var(--ui-shadow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition:
+      background-color 0.36s var(--ease),
+      border-color 0.36s var(--ease),
+      box-shadow 0.36s var(--ease);
   }
 
   & .dh-track-label {
     font-size: 12.5px;
-    font-weight: 650;
+    font-weight: 660;
     white-space: nowrap;
-    color: var(--ink);
-    min-width: 102px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  & .dh-track-label b {
-    color: var(--honey);
-    margin-right: 5px;
+    color: var(--ui-ink);
+    min-width: 78px;
   }
 
   & .dh-track-dots {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     position: relative;
   }
 
   & .dh-liquid-rail {
     position: relative;
-    width: 82px;
+    width: 84px;
     height: 4px;
     border-radius: 99px;
-    background: rgba(148, 83, 21, 0.18);
+    background: var(--ui-rail);
     overflow: hidden;
   }
 
   & .dh-liquid-fill {
     position: absolute;
     inset: 0 auto 0 0;
-    width: calc(var(--progress) * 100%);
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(var(--progress));
     border-radius: 99px;
     background: linear-gradient(90deg, #f5a623, #ffd564);
   }
 
   & .dh-track a {
-    width: 24px;
+    width: 22px;
     height: 28px;
     padding: 0;
     position: relative;
@@ -398,40 +530,42 @@
     display: block;
     width: 7px;
     height: 7px;
-    border-radius: 50%;
-    background: rgba(148, 83, 21, 0.28);
+    border-radius: 99px;
+    background: var(--ui-dot);
     transition:
-      background-color 0.28s,
-      width 0.35s var(--ease);
+      background-color 0.28s var(--ease),
+      width 0.36s var(--ease);
   }
 
   & .dh-track a[aria-current='step'] i {
-    width: 16px;
-    border-radius: 99px;
-    background: var(--gold-deep);
+    width: 18px;
+    background: var(--ui-accent);
   }
 
   & .dh-track a:hover i {
-    background: var(--gold-deep);
+    background: var(--ui-accent);
   }
 
-  /* Subtle floating feedback toast (no zoom!) */
+  /* Toast notification tucked cleanly under launch pill */
   & .dh-toast {
     position: fixed;
-    left: 50%;
+    right: max(4vw, 24px);
     top: calc(var(--head) + 10px);
-    translate: -50% 0;
-    z-index: 20;
+    left: auto;
+    z-index: 30;
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 10px 18px;
     border-radius: 99px;
-    background: #241810;
+    background: rgba(34, 22, 14, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 224, 152, 0.28);
     color: #fffaf1;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
-    box-shadow: 0 12px 30px rgba(36, 24, 16, 0.28);
+    box-shadow: 0 14px 34px -8px rgba(24, 14, 6, 0.36);
     pointer-events: none;
     animation: dh-appear 0.28s var(--ease);
   }
@@ -447,38 +581,70 @@
   }
 
   & main section {
+    position: relative;
     display: flex;
-    min-height: 100svh;
-    padding: calc(var(--head) + 18px) 0 max(108px, 12.5vh);
+    align-items: flex-start;
+    min-height: 114svh;
+    padding: calc(var(--head) + 26px) 0 max(116px, 14vh);
+    --sec-opacity: 1;
+    --sec-shift: 0px;
+    --sec-enter: 1;
+    --events: auto;
+  }
+
+  & main section > .dh-wrap {
+    position: sticky;
+    top: calc(var(--head) + 26px);
+    margin: 0 auto;
   }
 
   & .dh-copy {
-    width: min(46%, 590px);
-    opacity: var(--opacity, 1);
-    translate: 0 var(--shift, 0);
-    pointer-events: var(--events, auto);
+    position: relative;
+    z-index: 1;
+    width: min(45%, 568px);
+    opacity: var(--sec-opacity);
+    transform: translate3d(0, var(--sec-shift), 0);
+    pointer-events: var(--events);
+    contain: layout style;
+  }
+
+  /* Subtle staggered cascade for every child element inside each section (pure fade + vertical glide!) */
+  & .dh-copy > * {
+    transform: translate3d(0, calc((1 - var(--sec-enter)) * 8px), 0);
+  }
+  & .dh-copy > :nth-child(2) {
+    transform: translate3d(0, calc((1 - var(--sec-enter)) * 13px), 0);
+  }
+  & .dh-copy > :nth-child(3) {
+    transform: translate3d(0, calc((1 - var(--sec-enter)) * 18px), 0);
+  }
+  & .dh-copy > :nth-child(4) {
+    transform: translate3d(0, calc((1 - var(--sec-enter)) * 22px), 0);
+  }
+  & .dh-copy > :nth-child(n + 5) {
+    transform: translate3d(0, calc((1 - var(--sec-enter)) * 26px), 0);
   }
 
   & main section:nth-child(even) .dh-copy {
     margin-left: auto;
-    width: min(45%, 550px);
+    width: min(44%, 544px);
   }
 
   & h1,
   & h2 {
-    font-weight: 740;
+    font-weight: 760;
     letter-spacing: -0.058em;
-    line-height: 1.07;
+    line-height: 1.05;
     text-wrap: balance;
   }
 
   & h1 {
-    font-size: clamp(44px, min(5.35vw, 9.7vh), 82px);
+    font-size: clamp(44px, min(5.3vw, 9.6vh), 82px);
   }
 
   & h2 {
-    font-size: clamp(38px, 4.3vw, 68px);
-    line-height: 1.1;
+    font-size: clamp(38px, 4.25vw, 66px);
+    line-height: 1.08;
   }
 
   & em {
@@ -494,63 +660,91 @@
 
   & h1 em svg {
     position: absolute;
-    left: 2%;
+    left: 1%;
     bottom: -0.1em;
-    width: 96%;
+    width: 98%;
     height: auto;
     color: #efab34;
   }
 
+  & h1 em svg path {
+    stroke-dasharray: 360;
+    stroke-dashoffset: 360;
+    animation: dh-draw-line 1.15s 0.25s var(--ease) forwards;
+  }
+
+  /* Zero heavy per-card backdrop-filter over live WebGL canvas = locked 60-120fps scrolling! */
   & .dh-tag {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 6px 13px;
     border-radius: 99px;
-    background: rgba(251, 240, 221, 0.85);
-    backdrop-filter: blur(10px);
+    background: rgba(251, 240, 221, 0.94);
     border: 1px solid var(--line);
     color: var(--honey);
-    font-weight: 660;
-    font-size: clamp(11px, 0.88vw, 12.5px);
-    letter-spacing: 0.055em;
+    font-weight: 670;
+    font-size: clamp(11px, 0.86vw, 12.2px);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     margin-bottom: 16px;
+    box-shadow:
+      0 6px 16px -6px rgba(88, 56, 22, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  }
+
+  & #cam-ta .dh-tag {
+    background: rgba(255, 242, 214, 0.9);
+    border-color: rgba(235, 174, 72, 0.38);
+    color: #8f4f12;
+  }
+
+  & #ky-uc .dh-tag {
+    background: rgba(255, 238, 228, 0.9);
+    border-color: rgba(218, 152, 118, 0.36);
+    color: #8b4a2c;
+  }
+
+  & #vuon .dh-tag {
+    color: #276944;
+    background: rgba(234, 249, 240, 0.9);
+    border-color: rgba(84, 146, 92, 0.3);
+  }
+
+  & #luu-giu .dh-tag {
+    background: rgba(255, 248, 228, 0.92);
+    border-color: rgba(214, 175, 92, 0.44);
+    color: #7c5216;
   }
 
   & p {
     max-width: 27em;
-    font-size: clamp(15.5px, 1.24vw, 19px);
+    font-size: clamp(15.5px, 1.2vw, 18.5px);
     line-height: 1.6;
     color: var(--body);
-    margin-top: 16px;
+    margin-top: 15px;
     text-wrap: pretty;
   }
 
   & .dh-pillars {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
-    margin-top: 22px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--body);
+    margin-top: 24px;
+    font-size: 12.5px;
+    font-weight: 620;
+    color: var(--honey);
   }
 
   & .dh-pillars span {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-  }
-
-  & .dh-pillars span:not(:last-child)::after {
-    content: '';
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--gold-deep);
-    opacity: 0.7;
+    padding: 6px 13px;
+    border-radius: 99px;
+    background: rgba(255, 253, 248, 0.92);
+    border: 1px solid rgba(226, 197, 152, 0.56);
+    box-shadow: 0 4px 12px -4px rgba(102, 68, 24, 0.08);
   }
 
   & .dh-actions {
@@ -564,30 +758,35 @@
   & .dh-primary {
     border: 1px solid rgba(255, 238, 158, 0.94);
     color: #261608;
-    background: linear-gradient(180deg, #ffda6c, #f5a623);
+    background: linear-gradient(180deg, #ffdc73 0%, #f5a623 100%);
     box-shadow:
-      0 8px 22px -2px rgba(230, 150, 30, 0.34),
+      0 10px 26px -4px rgba(210, 134, 24, 0.34),
       inset 0 1px 0 rgba(255, 255, 255, 0.72);
     padding: 14px 24px;
     min-height: 52px;
     border-radius: 99px;
-    font-size: clamp(14.5px, 1.1vw, 16.5px);
+    font-size: clamp(14.5px, 1.08vw, 16px);
     font-weight: 700;
   }
 
   & .dh-primary:hover {
     opacity: 1;
-    translate: 0 -2px;
+    transform: translateY(-2px);
     box-shadow:
-      0 12px 28px -2px rgba(230, 150, 30, 0.42),
+      0 14px 32px -4px rgba(210, 134, 24, 0.44),
       inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  & .dh-primary:active {
+    transform: translateY(0);
+    opacity: 0.86;
   }
 
   & .dh-link {
     min-height: 42px;
     gap: 7px;
     color: var(--honey);
-    font-weight: 650;
+    font-weight: 660;
   }
 
   & .dh-link:hover {
@@ -609,14 +808,14 @@
     padding: 9px 4px 8px;
     border-radius: 18px;
     border: 1px solid var(--glass-border);
-    background: rgba(255, 253, 249, 0.78);
-    backdrop-filter: blur(14px);
-    font-size: clamp(11px, 0.92vw, 12.5px);
+    background: rgba(255, 253, 249, 0.94);
+    font-size: clamp(11px, 0.9vw, 12.5px);
     color: var(--body);
+    box-shadow: 0 4px 12px -6px rgba(96, 62, 22, 0.08);
   }
 
   & .dh-moods button img {
-    width: clamp(36px, 3.9vw, 50px);
+    width: clamp(36px, 3.8vw, 48px);
     height: auto;
     aspect-ratio: 1;
     object-fit: contain;
@@ -626,12 +825,19 @@
     white-space: nowrap;
   }
 
+  & .dh-moods button:hover {
+    transform: translateY(-1.5px);
+    border-color: color-mix(in srgb, var(--mood-tint) 60%, var(--glass-border));
+  }
+
   & .dh-moods button[aria-pressed='true'] {
-    background: linear-gradient(160deg, #fffdf9, #fff0c5);
-    border-color: #df9e34;
+    background: linear-gradient(160deg, #fffdf9, #fff2cc);
+    border-color: var(--mood-tint);
     color: var(--ink);
-    box-shadow: 0 10px 20px -10px rgba(176, 114, 24, 0.42);
-    translate: 0 -2px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.94),
+      0 10px 24px -10px color-mix(in srgb, var(--mood-tint) 44%, transparent);
+    transform: translateY(-2px);
   }
 
   & .dh-mood-check {
@@ -643,7 +849,7 @@
     width: 19px;
     height: 19px;
     border-radius: 50%;
-    background: #8e5b24;
+    background: var(--mood-tint);
     color: #fffdf7;
   }
 
@@ -653,23 +859,49 @@
     stroke-width: 2.8;
   }
 
-  /* Frosted dot-grid stationery composer */
+  /* Crisp dot-grid stationery composer */
   & .dh-compose {
-    background: rgba(255, 253, 248, 0.88);
+    background: rgba(255, 253, 248, 0.96);
     background-image: radial-gradient(rgba(196, 162, 114, 0.22) 1px, transparent 1px);
     background-size: 16px 16px;
-    backdrop-filter: blur(18px);
-    border: 1px solid var(--glass-border);
+    border: 1px solid rgba(235, 215, 186, 0.94);
     border-radius: 22px;
-    padding: 16px 20px 10px;
-    box-shadow: 0 16px 34px -16px rgba(124, 80, 28, 0.22);
+    padding: 15px 20px 10px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      0 18px 42px -16px rgba(102, 64, 22, 0.16);
   }
 
   & .dh-compose:focus-within {
-    border-color: #df9e34;
+    border-color: var(--mood-tint);
     box-shadow:
-      0 0 0 2px rgba(245, 181, 63, 0.28),
-      0 16px 34px -16px rgba(124, 80, 28, 0.22);
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      0 0 0 2.5px color-mix(in srgb, var(--mood-tint) 24%, transparent),
+      0 18px 42px -16px rgba(102, 64, 22, 0.18);
+  }
+
+  & .dh-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  & .dh-chip {
+    min-height: 30px;
+    padding: 0 11px;
+    border-radius: 99px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 253, 248, 0.94);
+    color: var(--body);
+    font-size: 12px;
+    font-weight: 560;
+  }
+
+  & .dh-chip:hover {
+    background: var(--surface);
+    border-color: #df9e34;
+    color: var(--ink);
   }
 
   & .dh-compose label {
@@ -736,43 +968,35 @@
     color: var(--body);
   }
 
-  /* Memory quote slip & glass cards */
+  /* Memory quote slip & elevated cards */
   & .dh-memory-quote {
     position: relative;
     margin: 18px 0 14px;
-    padding: 15px 20px 15px 24px;
-    border-radius: 20px;
-    border: 1px solid var(--glass-border);
-    background: rgba(255, 253, 248, 0.86);
-    backdrop-filter: blur(18px);
-    box-shadow: 0 14px 30px -16px rgba(124, 80, 28, 0.2);
-  }
-
-  & .dh-memory-quote::before {
-    content: '';
-    position: absolute;
-    left: 10px;
-    top: 16px;
-    bottom: 16px;
-    width: 3px;
-    border-radius: 99px;
-    background: linear-gradient(180deg, #f5b63c, #e59320);
+    padding: 15px 20px 15px 22px;
+    border-radius: 18px;
+    border: 1px solid rgba(226, 200, 164, 0.66);
+    border-left: 3.5px solid #e5a336;
+    background: rgba(255, 253, 248, 0.95);
+    box-shadow:
+      0 14px 32px -14px rgba(102, 62, 22, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
   }
 
   & .dh-memory-quote small {
     display: block;
     font-size: 12px;
-    font-weight: 660;
+    font-weight: 670;
     color: var(--honey);
     margin-bottom: 5px;
   }
 
   & .dh-memory-quote blockquote {
     font:
-      italic 500 clamp(16.5px, 1.3vw, 21px)/1.48 LandingLora,
+      italic 500 clamp(16.5px, 1.28vw, 20.5px)/1.48 LandingLora,
       Georgia,
       serif;
     color: var(--ink);
+    animation: dh-appear 0.34s var(--ease);
   }
 
   & .dh-cards {
@@ -788,15 +1012,28 @@
     padding: 12px 17px;
     border-radius: 17px;
     border: 1px solid var(--glass-border);
-    background: rgba(255, 253, 248, 0.72);
-    backdrop-filter: blur(14px);
+    background: rgba(255, 253, 248, 0.92);
     gap: 14px;
+  }
+
+  & .dh-cards button svg {
+    transition: transform 0.28s var(--ease);
+  }
+
+  & .dh-cards button:hover svg {
+    transform: translateX(3px);
+  }
+
+  & .dh-cards button:hover {
+    transform: translateY(-1.5px);
+    border-color: rgba(223, 158, 52, 0.65);
+    box-shadow: 0 10px 24px -12px rgba(102, 64, 22, 0.16);
   }
 
   & .dh-cards button[aria-pressed='true'] {
     background: var(--surface);
     border-color: #df9e34;
-    box-shadow: 0 12px 26px -14px rgba(162, 104, 24, 0.28);
+    box-shadow: 0 12px 28px -12px rgba(162, 104, 24, 0.26);
   }
 
   & .dh-cards button span {
@@ -818,14 +1055,180 @@
     color: var(--body);
   }
 
+  /* Khu vườn cảm tạ card with silky sliding segmented pill indicator */
+  & .dh-garden-card {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 22px;
+    border: 1px solid #cce2f0;
+    background: linear-gradient(180deg, rgba(246, 251, 255, 0.97) 0%, rgba(255, 253, 247, 0.98) 100%);
+    box-shadow:
+      0 18px 42px -14px rgba(42, 92, 128, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+
+  & .dh-segmented {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    padding: 4px;
+    border-radius: 14px;
+    background: rgba(166, 220, 250, 0.3);
+    border: 1px solid rgba(108, 166, 212, 0.28);
+  }
+
+  & .dh-segmented-thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc((100% - 8px) / 3);
+    border-radius: 10px;
+    background: #fffdfa;
+    box-shadow: 0 3px 10px rgba(31, 76, 110, 0.14);
+    transform: translate3d(calc(var(--seg-index, 0) * 100%), 0, 0);
+    transition: transform 0.36s var(--ease);
+    pointer-events: none;
+  }
+
+  & .dh-segmented button {
+    position: relative;
+    z-index: 1;
+    min-height: 36px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: transparent;
+    color: #365973;
+    font-size: 13px;
+    font-weight: 620;
+  }
+
+  & .dh-segmented button[aria-pressed='true'] {
+    color: #164060;
+  }
+
+  & .dh-garden-sub {
+    display: block;
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: #4f6a7f;
+  }
+
+  & .dh-species-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  & .dh-species-grid button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid #e6d9c6;
+    background: #fffdfa;
+    color: #241810;
+    text-align: left;
+  }
+
+  & .dh-species-grid button:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 8px 18px -8px rgba(72, 48, 22, 0.14);
+  }
+
+  & .dh-species-grid button strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  & .dh-species-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
+  }
+
+  & .dh-species-dot-sunflower {
+    background: #f5b63c;
+    box-shadow: 0 0 0 2px rgba(245, 182, 60, 0.22);
+  }
+
+  & .dh-species-dot-daisy {
+    background: #7cb7df;
+    box-shadow: 0 0 0 2px rgba(124, 183, 223, 0.24);
+  }
+
+  & .dh-species-dot-tulip {
+    background: #eb8278;
+    box-shadow: 0 0 0 2px rgba(235, 130, 120, 0.24);
+  }
+
+  & .dh-species-grid button span {
+    font-size: 11px;
+    color: #6f5a47;
+    line-height: 1.25;
+  }
+
+  & .dh-species-grid button[aria-pressed='true'] {
+    border-color: #4f8a48;
+    background: #eff8ed;
+    box-shadow: 0 8px 20px -10px rgba(79, 138, 72, 0.34);
+  }
+
+  & .dh-garden-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e4edf5;
+    font-size: 13px;
+    color: #365973;
+  }
+
+  & .dh-garden-status strong {
+    color: #164060;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .dh-water-btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 163, 241, 0.4);
+    background: linear-gradient(180deg, #58b8f8 0%, #3491d8 100%);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 640;
+    box-shadow: 0 6px 16px -4px rgba(52, 145, 216, 0.38);
+  }
+
+  & .dh-water-btn:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 10px 22px -4px rgba(52, 145, 216, 0.44);
+  }
+
   /* Vertical golden-thread Prayer Timeline */
   & .dh-pray-panel {
     margin-top: 14px;
     padding: 14px 18px;
     border-radius: 22px;
-    border: 1px solid var(--line);
-    background: rgba(255, 253, 248, 0.85);
-    backdrop-filter: blur(18px);
+    border: 1px solid var(--ui-panel-border);
+    background: var(--ui-panel-bg);
+    box-shadow: 0 18px 40px -14px var(--ui-shadow);
+    transition:
+      background-color 0.36s var(--ease),
+      border-color 0.36s var(--ease),
+      box-shadow 0.36s var(--ease);
   }
 
   & .dh-steps {
@@ -836,11 +1239,11 @@
   & .dh-steps::before {
     content: '';
     position: absolute;
-    left: 11px;
-    top: 22px;
-    bottom: 22px;
+    left: 5px;
+    top: 18px;
+    bottom: 18px;
     width: 1.5px;
-    background: rgba(148, 83, 21, 0.2);
+    background: var(--ui-step-line);
   }
 
   & .dh-steps button {
@@ -851,31 +1254,35 @@
     text-align: left;
     padding: 9px 2px;
     gap: 14px;
-    font-size: clamp(14.5px, 1.15vw, 16.5px);
+    font-size: clamp(14.5px, 1.12vw, 16px);
     font-weight: 630;
+    color: var(--ui-ink);
   }
 
-  & .dh-steps button b {
+  & .dh-step-dot {
     position: relative;
     z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-    background: var(--raised);
-    border: 1px solid var(--line);
-    color: var(--honey);
+    background: var(--ui-step-badge-bg);
+    border: 1.5px solid var(--ui-step-badge-border);
     flex: none;
-    margin-top: 1px;
+    margin-top: 6px;
+    transition:
+      background-color 0.28s var(--ease),
+      border-color 0.28s var(--ease),
+      box-shadow 0.28s var(--ease);
   }
 
-  & .dh-steps button[aria-expanded='true'] b {
-    background: #f5b63c;
-    border-color: #f5b63c;
-    color: #261608;
+  & .dh-steps button[aria-expanded='true'] {
+    color: var(--ui-accent-text);
+  }
+
+  & .dh-steps button[aria-expanded='true'] .dh-step-dot {
+    background: #ffd774;
+    border-color: #ffd774;
+    box-shadow: 0 0 0 4px rgba(255, 215, 116, 0.22);
   }
 
   & .dh-steps button span {
@@ -887,8 +1294,8 @@
     margin-top: 3px;
     font-size: 13.5px;
     font-weight: 450;
-    color: var(--body);
-    animation: dh-appear 0.34s var(--ease);
+    color: var(--ui-muted);
+    animation: dh-appear 0.32s var(--ease);
   }
 
   & .dh-steps button svg {
@@ -908,8 +1315,11 @@
     margin-top: 10px;
     padding: 10px 14px;
     border-radius: 16px;
-    border: 1px solid var(--line);
-    background: rgba(255, 253, 248, 0.88);
+    border: 1px solid var(--ui-panel-border);
+    background: var(--ui-counter-bg);
+    transition:
+      background-color 0.36s var(--ease),
+      border-color 0.36s var(--ease);
   }
 
   & .dh-pray-counter > div {
@@ -921,14 +1331,16 @@
   & .dh-pray-counter strong {
     font-size: 15px;
     font-variant-numeric: tabular-nums;
+    color: var(--ui-ink);
   }
 
   & .dh-pray-counter span {
     font-size: 12.5px;
-    color: var(--body);
+    color: var(--ui-muted);
   }
 
   & .dh-pray-plus {
+    position: relative;
     min-height: 40px;
     padding: 0 16px;
     border-radius: 99px;
@@ -939,26 +1351,60 @@
     font-weight: 700;
   }
 
+  & .dh-pray-plus:hover {
+    transform: translateY(-1.5px);
+  }
+
+  & .dh-pray-halo {
+    position: absolute;
+    inset: -3px;
+    border-radius: 99px;
+    border: 2px solid rgba(255, 216, 118, 0.85);
+    pointer-events: none;
+    animation: dh-halo-fade 720ms var(--ease) forwards;
+  }
+
+  & #cau-nguyen {
+    color: var(--ui-ink);
+    transition: color 0.36s var(--ease);
+  }
+
+  & #cau-nguyen .dh-tag {
+    background: var(--ui-tag-bg);
+    border-color: var(--ui-tag-border);
+    color: var(--ui-accent-text);
+  }
+
+  & #cau-nguyen em,
+  & #cau-nguyen .dh-link {
+    color: var(--ui-accent-text);
+  }
+
   & #cau-nguyen p {
     margin-top: 10px;
-    font-size: clamp(14.5px, 1.14vw, 17px);
-    line-height: 1.52;
+    font-size: clamp(14.5px, 1.12vw, 17px);
+    line-height: 1.54;
+    color: var(--ui-muted);
   }
 
   & #cau-nguyen .dh-actions {
     margin-top: 16px;
   }
 
-  /* Atelier Keepsake Customizer */
+  /* Atelier Keepsake Customizer with silky sliding side toggle */
   & .dh-final-quote {
     margin: 18px 0 12px;
-    padding-left: 16px;
-    border-left: 3px solid var(--gold);
+    padding: 15px 18px 15px 20px;
+    border-radius: 18px;
+    background: rgba(255, 253, 248, 0.96);
+    border: 1px solid rgba(226, 200, 164, 0.64);
+    border-left: 3.5px solid var(--gold);
     font:
-      italic 500 clamp(17.5px, 1.4vw, 22px)/1.52 LandingLora,
+      italic 500 clamp(17px, 1.35vw, 21.5px)/1.5 LandingLora,
       Georgia,
       serif;
     color: var(--ink);
+    box-shadow: 0 12px 28px -12px rgba(78, 48, 18, 0.12);
   }
 
   & .dh-final-quote a {
@@ -974,7 +1420,7 @@
   & .dh-ribbons {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     flex-wrap: wrap;
     margin-top: 16px;
   }
@@ -985,17 +1431,20 @@
     padding: 0 14px;
     border-radius: 99px;
     border: 1px solid var(--glass-border);
-    background: rgba(255, 253, 248, 0.86);
-    backdrop-filter: blur(12px);
+    background: rgba(255, 253, 248, 0.95);
     font-size: 13.5px;
     color: var(--body);
+  }
+
+  & .dh-swatch:hover {
+    transform: translateY(-1px);
   }
 
   & .dh-swatch[aria-pressed='true'] {
     background: var(--surface);
     border-color: #df9e34;
     color: var(--ink);
-    box-shadow: 0 8px 16px -8px rgba(162, 104, 24, 0.34);
+    box-shadow: 0 8px 18px -8px rgba(162, 104, 24, 0.34);
   }
 
   & .dh-swatch-dot {
@@ -1018,140 +1467,106 @@
     background: conic-gradient(#1a345e 0 25%, #597aa8 0 50%, #1a345e 0 75%, #e8eff9 0);
   }
 
-  /* Seamless Sapphire-Glass Night Garden Theme */
-  & .dh-story[data-night='true'] {
-    & .dh-stage {
-      background: var(--night-bg);
-    }
+  & .dh-side-toggle {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    padding: 3px;
+    border-radius: 99px;
+    background: rgba(255, 253, 248, 0.94);
+    border: 1px solid var(--glass-border);
+  }
 
-    & .dh-world {
-      background: radial-gradient(ellipse at 50% 45%, #162a50, #0c1932 70%, var(--night-bg));
-    }
+  & .dh-side-thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc((100% - 6px) / 2);
+    border-radius: 99px;
+    background: linear-gradient(180deg, #ffda6c, #f5a623);
+    box-shadow: 0 4px 10px -4px rgba(210, 140, 22, 0.48);
+    transform: translate3d(calc(var(--side-index, 0) * 100%), 0, 0);
+    transition: transform 0.34s var(--ease);
+    pointer-events: none;
+  }
 
-    & header {
-      color: #fff8eb;
-    }
+  & .dh-side-toggle button {
+    position: relative;
+    z-index: 1;
+    min-height: 34px;
+    padding: 0 14px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 650;
+    color: var(--body);
+    white-space: nowrap;
+  }
 
-    & header nav {
-      background: var(--night-glass);
-      border-color: var(--night-border);
-    }
+  & .dh-side-toggle button[aria-pressed='true'] {
+    color: #261608;
+  }
 
-    & header nav a::after {
-      background: #ffd774;
-    }
-
-    & .dh-launch {
-      background: var(--night-glass);
-      border-color: rgba(255, 224, 152, 0.42);
-      color: #fff9ee;
-    }
-
-    & .dh-track,
-    & .dh-hint,
-    & .dh-round {
-      background: var(--night-glass);
-      border-color: var(--night-border);
-      color: #f6efe0;
-    }
-
-    & .dh-track-label,
-    & .dh-track-label b {
-      color: #fff8ea;
-    }
-
-    & .dh-track-label b {
-      color: #ffd774;
-    }
-
-    & .dh-liquid-rail {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    & .dh-track a i {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    & .dh-track a[aria-current='step'] i {
-      background: #ffd774;
-    }
-
-    & #cau-nguyen {
-      color: #fff9ee;
-    }
-
-    & #cau-nguyen .dh-tag {
-      background: rgba(255, 215, 116, 0.14);
-      border-color: rgba(255, 215, 116, 0.34);
-      color: #ffd774;
-    }
-
-    & #cau-nguyen em,
-    & #cau-nguyen .dh-steps button[aria-expanded='true'],
-    & #cau-nguyen .dh-link {
-      color: #ffd774;
-    }
-
-    & #cau-nguyen p,
-    & #cau-nguyen .dh-steps button small,
-    & #cau-nguyen .dh-pray-counter span {
-      color: #dde5f5;
-    }
-
-    & #cau-nguyen .dh-pray-panel {
-      background: var(--night-glass);
-      border-color: var(--night-border);
-    }
-
-    & #cau-nguyen .dh-steps::before {
-      background: rgba(255, 215, 116, 0.26);
-    }
-
-    & #cau-nguyen .dh-steps button {
-      color: #f5f7fc;
-    }
-
-    & #cau-nguyen .dh-steps button b {
-      background: rgba(255, 215, 116, 0.14);
-      border-color: rgba(255, 215, 116, 0.32);
-      color: #ffd774;
-    }
-
-    & #cau-nguyen .dh-steps button[aria-expanded='true'] b {
-      background: #ffd774;
-      border-color: #ffd774;
-      color: #0e1c36;
-    }
-
-    & #cau-nguyen .dh-pray-counter {
-      background: rgba(16, 33, 64, 0.72);
-      border-color: var(--night-border);
-    }
+  /* Seamless cream FAQ band with numbered accordion & smooth height reveal */
+  & .dh-faq-band {
+    position: relative;
+    background: var(--paper);
+    z-index: 4;
   }
 
   & .dh-faq {
     display: grid;
-    grid-template-columns: 38% 1fr;
+    grid-template-columns: 36% 1fr;
     gap: 6%;
-    padding: clamp(68px, 9vw, 130px) 0;
+    padding: clamp(72px, 9vw, 128px) 0 clamp(60px, 7vw, 100px);
   }
 
   & .dh-faq details {
-    border-bottom: 1px solid var(--line);
+    padding: 4px 20px;
+    margin-bottom: 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(226, 202, 170, 0.54);
+    background: rgba(255, 253, 248, 0.9);
+    box-shadow:
+      0 8px 22px -10px rgba(68, 42, 18, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    transition:
+      border-color 0.24s var(--ease),
+      background-color 0.24s var(--ease),
+      box-shadow 0.26s var(--ease);
+  }
+
+  & .dh-faq details:hover {
+    border-color: rgba(214, 164, 82, 0.62);
+  }
+
+  & .dh-faq details[open] {
+    background: #fffdfa;
+    border-color: rgba(214, 164, 82, 0.66);
+    box-shadow:
+      0 14px 32px -12px rgba(72, 44, 16, 0.13),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
   }
 
   & .dh-faq summary {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 14px;
     width: 100%;
-    padding: 21px 0;
-    font-size: clamp(17px, 1.3vw, 20px);
+    padding: 20px 0;
+    font-size: clamp(16.5px, 1.24vw, 19.5px);
     list-style: none;
     text-align: left;
   }
 
   & .dh-faq summary::-webkit-details-marker {
     display: none;
+  }
+
+  & .dh-faq summary > span {
+    flex: 1;
   }
 
   & .dh-faq summary svg {
@@ -1167,16 +1582,18 @@
     font-size: 16px;
     margin: 0 0 20px;
     max-width: 58ch;
+    animation: dh-appear 0.28s var(--ease);
   }
 
   & footer {
     height: auto;
     justify-content: flex-start;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid rgba(222, 196, 162, 0.54);
     min-height: 98px;
     font-size: 14px;
-    padding: 24px 0 36px;
+    padding: 24px 0 38px;
     flex-wrap: wrap;
+    background: var(--paper);
   }
 
   & footer .dh-brand {
@@ -1184,14 +1601,36 @@
     font-size: 21px;
   }
 
+  & footer a {
+    position: relative;
+  }
+
+  & footer a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.26s var(--ease);
+  }
+
   & footer a:hover {
     color: var(--honey);
+  }
+
+  & footer a:hover::after {
+    transform: scaleX(1);
   }
 
   &:has(dialog[open]) {
     overflow: hidden;
   }
 
+  /* Dialog fades & glides cleanly (ZERO zoom-in/zoom-out!) */
   & dialog {
     position: fixed;
     inset: 0;
@@ -1205,17 +1644,19 @@
 
   & dialog::backdrop {
     background: rgba(24, 15, 7, 0.72);
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: dh-fade-in 0.24s var(--ease);
   }
 
   & .dh-preview {
     width: min(88vw, 42dvh, 395px);
-    padding: 10px 15px 12px;
+    padding: 12px 16px 14px;
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 26px;
-    box-shadow: 0 20px 80px rgba(24, 15, 7, 0.42);
-    animation: dh-appear 0.24s var(--ease);
+    box-shadow: 0 24px 80px rgba(24, 15, 7, 0.44);
+    animation: dh-appear 0.28s var(--ease);
   }
 
   & .dh-preview-head,
@@ -1248,22 +1689,62 @@
 @keyframes dh-appear {
   from {
     opacity: 0;
-    translate: 0 8px;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+@keyframes dh-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dh-draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dh-halo-fade {
+  from {
+    opacity: 0.9;
+    inset: -2px;
+  }
+  to {
+    opacity: 0;
+    inset: -14px;
+  }
+}
+
+@keyframes dh-gentle-bob {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translateY(-1px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(1.5px);
   }
 }
 
 @media (max-width: 1080px) {
   .gm-helium {
-    --pad: 5vw;
+    --pad: 4.5vw;
 
     & header .dh-wrap,
     & .dh-tools {
-      width: 92%;
+      width: 93%;
     }
 
     & nav {
       gap: 14px;
       padding: 4px 14px;
+    }
+
+    & nav a,
+    & .dh-launch {
+      font-size: 13px;
     }
 
     & .dh-copy {
@@ -1275,54 +1756,174 @@
     }
 
     & .dh-liquid-rail {
-      width: 56px;
+      width: 52px;
     }
   }
 }
 
-@media (min-width: 821px) and (max-height: 700px) {
+/* Collapse nav cleanly into drawer below 900px so header NEVER clips or crowds horizontally! */
+@media (max-width: 900px) and (min-width: 821px) {
   .gm-helium {
-    --head: 62px;
+    & .dh-menu {
+      display: inline-flex;
+      width: 38px;
+      height: 40px;
+      color: var(--ui-ink);
+    }
+
+    & .dh-launch {
+      margin-left: auto;
+    }
+
+    & nav {
+      position: absolute;
+      top: var(--head);
+      left: var(--pad);
+      right: var(--pad);
+      background: rgba(255, 253, 248, 0.98);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 40px rgba(36, 24, 16, 0.16);
+      display: none;
+      padding: 10px 16px;
+      border-radius: 18px;
+      color: var(--ink);
+    }
+
+    & nav[data-open='true'] {
+      display: grid;
+      gap: 0;
+    }
+
+    & nav a {
+      padding: 12px 4px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    & nav a + a {
+      border-top: 1px solid var(--line);
+    }
+  }
+}
+
+/* Compact vertical rhythm on laptops (1280x720, 1366x768) so UI NEVER touches bottom dock */
+@media (min-width: 821px) and (max-height: 820px) {
+  .gm-helium {
+    --head: 64px;
 
     & main section {
-      padding: calc(var(--head) + 10px) 0 74px;
+      padding: calc(var(--head) + 12px) 0 100px;
+    }
+
+    & main section > .dh-wrap {
+      top: calc(var(--head) + 12px);
     }
 
     & .dh-tools {
-      bottom: 12px;
+      bottom: 16px;
+    }
+
+    & .dh-tag {
+      margin-bottom: 10px;
+      padding: 5px 12px;
     }
 
     & h1 {
-      font-size: clamp(38px, 5vw, 66px);
+      font-size: clamp(38px, min(4.8vw, 8.2vh), 68px);
     }
 
     & h2 {
       font-size: clamp(32px, 3.8vw, 54px);
     }
 
+    & p {
+      font-size: clamp(14.5px, 1.1vw, 16.5px);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
     & .dh-moods {
       margin: 12px 0 10px;
     }
 
+    & .dh-moods button {
+      padding: 7px 3px 6px;
+    }
+
     & .dh-moods button img {
-      width: 38px;
+      width: 36px;
     }
 
     & .dh-compose {
-      padding: 12px 16px 8px;
+      padding: 11px 16px 8px;
     }
 
     & .dh-compose textarea {
       margin: 6px 0;
-      font-size: 16.5px;
+      font-size: 16px;
+    }
+
+    & .dh-chips {
+      margin-top: 8px;
+    }
+
+    & .dh-note-hint {
+      margin-top: 5px;
+      font-size: 11.5px;
+    }
+
+    & .dh-memory-quote {
+      margin: 12px 0 10px;
+      padding: 12px 16px 12px 18px;
+    }
+
+    & .dh-cards button {
+      padding: 9px 14px;
+    }
+
+    & .dh-garden-card {
+      margin-top: 12px;
+      padding: 12px;
+    }
+
+    & .dh-species-grid {
+      margin-top: 9px;
+    }
+
+    & .dh-garden-status {
+      margin-top: 10px;
+      padding-top: 9px;
+    }
+
+    & .dh-pray-panel {
+      margin-top: 10px;
+      padding: 10px 14px;
+    }
+
+    & .dh-steps button {
+      padding: 7px 2px;
+    }
+
+    & .dh-pray-counter {
+      margin-top: 8px;
+      padding: 8px 12px;
+    }
+
+    & .dh-actions {
+      margin-top: 14px;
+    }
+
+    & .dh-primary {
+      min-height: 46px;
+      padding: 11px 20px;
     }
   }
 }
 
 @media (max-width: 820px) {
   .gm-helium {
-    --head: 62px;
-    --stage-height: clamp(250px, 46svh, 460px);
+    --head: 58px;
+    --stage-height: clamp(232px, 39svh, 390px);
     --pad: max(18px, 5vw);
 
     & header .dh-wrap {
@@ -1338,6 +1939,7 @@
       display: inline-flex;
       width: 36px;
       height: 40px;
+      color: var(--ui-ink);
     }
 
     & .dh-launch {
@@ -1368,6 +1970,7 @@
     & nav a {
       padding: 12px 4px;
       font-size: 15px;
+      color: var(--ink);
     }
 
     & nav a + a {
@@ -1381,7 +1984,11 @@
 
     & .dh-world {
       background: radial-gradient(ellipse at 50% 45%, #ffeab8, #fff8e8 70%, var(--paper));
-      mask-image: linear-gradient(black 86%, transparent);
+      mask-image: linear-gradient(black 88%, transparent);
+    }
+
+    & .dh-horizon-mist {
+      display: none;
     }
 
     & .dh-wait {
@@ -1391,7 +1998,7 @@
     }
 
     & .dh-tools {
-      bottom: -8px;
+      bottom: 12px;
       width: 100%;
       justify-content: center;
       gap: 8px;
@@ -1448,7 +2055,9 @@
     & .dh-toast {
       top: calc(var(--head) + 8px);
       bottom: auto;
-      max-width: calc(100vw - 32px);
+      right: var(--pad);
+      left: var(--pad);
+      justify-content: center;
       font-size: 12.5px;
     }
 
@@ -1457,9 +2066,13 @@
     }
 
     & main section {
-      padding: 34px 0 38px;
+      padding: 20px 0 92px;
       min-height: calc(100svh - var(--stage-height));
       scroll-margin-top: var(--stage-height);
+    }
+
+    & main section > .dh-wrap {
+      position: static;
     }
 
     & main section .dh-copy,
@@ -1467,8 +2080,12 @@
       margin: auto;
       width: min(100%, 490px);
       opacity: 1;
-      translate: none;
+      transform: none;
       pointer-events: auto;
+    }
+
+    & .dh-copy > * {
+      transform: none;
     }
 
     & #gio .dh-copy,
@@ -1510,57 +2127,31 @@
       width: 36px;
     }
 
+    & #gio .dh-pillars {
+      margin-top: 16px;
+      gap: 6px;
+    }
+
+    & #gio .dh-actions {
+      margin-top: 16px;
+    }
+
     & #cau-nguyen {
       background: linear-gradient(180deg, #071326 0%, #112444 100%);
       color: #fff9ee;
-    }
-
-    & #cau-nguyen .dh-tag {
-      background: rgba(255, 215, 116, 0.14);
-      border-color: rgba(255, 215, 116, 0.34);
-      color: #ffd774;
-    }
-
-    & #cau-nguyen em,
-    & #cau-nguyen .dh-steps button[aria-expanded='true'],
-    & #cau-nguyen .dh-link {
-      color: #ffd774;
-    }
-
-    & #cau-nguyen p,
-    & #cau-nguyen .dh-steps button small,
-    & #cau-nguyen .dh-pray-counter span {
-      color: #dde5f5;
-    }
-
-    & #cau-nguyen .dh-pray-panel {
-      background: rgba(12, 26, 52, 0.7);
-      border-color: rgba(255, 224, 152, 0.24);
-    }
-
-    & #cau-nguyen .dh-steps::before {
-      background: rgba(255, 215, 116, 0.24);
-    }
-
-    & #cau-nguyen .dh-steps button {
-      color: #f5f7fc;
-    }
-
-    & #cau-nguyen .dh-steps button b {
-      background: rgba(255, 215, 116, 0.14);
-      border-color: rgba(255, 215, 116, 0.32);
-      color: #ffd774;
-    }
-
-    & #cau-nguyen .dh-steps button[aria-expanded='true'] b {
-      background: #ffd774;
-      border-color: #ffd774;
-      color: #0e1c36;
-    }
-
-    & #cau-nguyen .dh-pray-counter {
-      background: rgba(16, 33, 64, 0.72);
-      border-color: rgba(255, 224, 152, 0.26);
+      --ui-ink: #fff8eb;
+      --ui-muted: #dde5f5;
+      --ui-accent: #ffd774;
+      --ui-accent-text: #ffd774;
+      --ui-panel-bg: rgba(12, 26, 52, 0.72);
+      --ui-panel-border: rgba(255, 224, 152, 0.26);
+      --ui-counter-bg: rgba(16, 33, 64, 0.74);
+      --ui-step-line: rgba(255, 215, 116, 0.26);
+      --ui-step-badge-bg: rgba(255, 215, 116, 0.14);
+      --ui-step-badge-border: rgba(255, 215, 116, 0.32);
+      --ui-tag-bg: rgba(255, 215, 116, 0.14);
+      --ui-tag-border: rgba(255, 215, 116, 0.34);
+      --night: 1;
     }
 
     & .dh-faq {
@@ -1580,9 +2171,27 @@
   }
 }
 
+@media (max-width: 640px) {
+  .gm-helium {
+    & .dh-species-grid {
+      grid-template-columns: 1fr;
+    }
+
+    & .dh-garden-status {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    & .dh-water-btn {
+      justify-content: center;
+    }
+  }
+}
+
 @media (max-width: 389px) {
   .gm-helium {
     --head: 54px;
+    --pad: 14px;
 
     & .dh-brand {
       font-size: 18px;
@@ -1602,6 +2211,25 @@
     & .dh-moods button {
       font-size: 10px;
     }
+
+    & .dh-track {
+      gap: 6px;
+      padding: 0 8px;
+    }
+
+    & .dh-track-label {
+      min-width: auto;
+      font-size: 11px;
+    }
+
+    & .dh-track a {
+      width: 13px;
+    }
+
+    & .dh-round {
+      width: 32px;
+      height: 32px;
+    }
   }
 }
 
@@ -1612,6 +2240,10 @@
     & * {
       transition: none !important;
       animation: none !important;
+    }
+
+    & h1 em svg path {
+      stroke-dashoffset: 0;
     }
 
     & .dh-hint,
